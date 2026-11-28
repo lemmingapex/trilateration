@@ -10,15 +10,15 @@ The same steps carry over to any number of dimensions.
 There are $m$ anchors at known positions $(x_i, y_i)$, and a measured distance $r_i$ from each
 anchor to an unknown point $(x, y)$. Without noise, the point lies on every circle:
 
-$$
+```math
 (x - x_i)^2 + (y - y_i)^2 = r_i^2, \qquad i = 1, \dots, m .
-$$
+```
 
 These equations are quadratic in $x$ and $y$. Expanding one of them gives
 
-$$
+```math
 x^2 + y^2 - 2 x_i x - 2 y_i y + x_i^2 + y_i^2 = r_i^2 .
-$$
+```
 
 The key observation is that the quadratic part, $x^2 + y^2$, is **the same in every equation**. It
 does not depend on $i$. Subtracting one equation from another cancels it and leaves an equation that
@@ -29,27 +29,27 @@ is linear in $x$ and $y$.
 Take anchor 1 as the reference and subtract its equation from the equation of every other anchor
 $i = 2, \dots, m$:
 
-$$
+```math
 \big(x^2 + y^2 - 2 x_i x - 2 y_i y + x_i^2 + y_i^2\big)
 - \big(x^2 + y^2 - 2 x_1 x - 2 y_1 y + x_1^2 + y_1^2\big)
 = r_i^2 - r_1^2 .
-$$
+```
 
 The $x^2 + y^2$ terms cancel. Moving the constants to the right:
 
-$$
+```math
 2 (x_i - x_1)\, x + 2 (y_i - y_1)\, y = r_1^2 - r_i^2 + x_i^2 + y_i^2 - x_1^2 - y_1^2 .
-$$
+```
 
 Call the coefficients $a_i = 2 (x_i - x_1)$, $b_i = 2 (y_i - y_1)$ and the right side $k_i$.
 Stacking the $m - 1$ equations gives a linear system $A \mathbf{u} = \mathbf{k}$:
 
-$$
+```math
 \underbrace{\begin{bmatrix} a_2 & b_2 \\ a_3 & b_3 \\ \vdots & \vdots \\ a_m & b_m \end{bmatrix}}_{A}
 \begin{bmatrix} x \\ y \end{bmatrix}
 =
 \underbrace{\begin{bmatrix} k_2 \\ k_3 \\ \vdots \\ k_m \end{bmatrix}}_{\mathbf{k}} .
-$$
+```
 
 **Geometric meaning.** Each of these linear equations is a straight line: the *radical axis* of
 circle 1 and circle $i$. When two circles intersect, their radical axis is the line through both
@@ -67,17 +67,17 @@ at a single point, and least squares chooses the point that fits them best.
 
 With exactly three anchors, $A$ is $2 \times 2$ and the system can be solved directly:
 
-$$
+```math
 x = \frac{k_2 b_3 - k_3 b_2}{a_2 b_3 - a_3 b_2},
 \qquad
 y = \frac{a_2 k_3 - a_3 k_2}{a_2 b_3 - a_3 b_2} .
-$$
+```
 
 The determinant is
 
-$$
+```math
 a_2 b_3 - a_3 b_2 = 4 \big[(x_2 - x_1)(y_3 - y_1) - (x_3 - x_1)(y_2 - y_1)\big],
-$$
+```
 
 which is 8 times the signed area of the triangle formed by the three anchors. It is zero exactly
 when the anchors are collinear, which is the one layout where three distances cannot fix a 2D
@@ -86,12 +86,12 @@ position (see [Collinear anchors](#collinear-anchors)).
 **Example.** Anchors at $(0, 0)$, $(10, 0)$ and $(0, 10)$, and a point at $(3, 4)$, so the
 distances are $r_1 = 5$, $r_2 = \sqrt{65}$ and $r_3 = \sqrt{45}$. Then
 
-$$
+```math
 \begin{aligned}
 a_2 &= 20, & b_2 &= 0, & k_2 &= 25 - 65 + 100 - 0 = 60, \\
 a_3 &= 0, & b_3 &= 20, & k_3 &= 25 - 45 + 100 - 0 = 80,
 \end{aligned}
-$$
+```
 
 and $x = 60 \cdot 20 / 400 = 3$, $y = 20 \cdot 80 / 400 = 4$.
 
@@ -100,14 +100,14 @@ and $x = 60 \cdot 20 / 400 = 3$, $y = 20 \cdot 80 / 400 = 4$.
 With four or more anchors there are more equations than unknowns. With noisy distances they have
 no exact common solution, so the system is solved in the least squares sense, minimizing
 $\lVert A \mathbf{u} - \mathbf{k} \rVert^2$. The minimum satisfies the normal equations
-$A^\top A\, \mathbf{u} = A^\top \mathbf{k}$, which in 2D are a $2 \times 2$ system:
+$A^\top A \mathbf{u} = A^\top \mathbf{k}$, which in 2D are a $2 \times 2$ system:
 
-$$
+```math
 \begin{bmatrix} \sum a_i^2 & \sum a_i b_i \\ \sum a_i b_i & \sum b_i^2 \end{bmatrix}
 \begin{bmatrix} x \\ y \end{bmatrix}
 =
 \begin{bmatrix} \sum a_i k_i \\ \sum b_i k_i \end{bmatrix} .
-$$
+```
 
 ### The weakness of a reference anchor
 
@@ -121,40 +121,40 @@ possible choices of reference give estimates up to 0.5 units apart.
 Instead of subtracting one anchor's equation, subtract the **average** of all of them. Every anchor
 is then treated alike. It is also convenient to measure positions from the anchors' centroid
 
-$$
+```math
 \bar{x} = \frac{1}{m} \sum_{i=1}^{m} x_i, \qquad \bar{y} = \frac{1}{m} \sum_{i=1}^{m} y_i .
-$$
+```
 
 Write the anchors and the unknown point relative to it:
 
-$$
+```math
 X_i = x_i - \bar{x}, \quad Y_i = y_i - \bar{y}, \qquad X = x - \bar{x}, \quad Y = y - \bar{y} .
-$$
+```
 
 By construction, the centered anchors sum to zero: $\sum X_i = \sum Y_i = 0$. Distances do not
 change under a shift, so the circle equations read the same in centered coordinates:
 
-$$
+```math
 X^2 + Y^2 - 2 X_i X - 2 Y_i Y + X_i^2 + Y_i^2 = r_i^2 .
-\tag{1}
-$$
+\qquad (1)
+```
 
 Average equation (1) over all $m$ anchors. Because $\sum X_i = \sum Y_i = 0$, the linear terms
 vanish:
 
-$$
+```math
 X^2 + Y^2 + \overline{X_i^2 + Y_i^2} = \overline{r_i^2},
-\tag{2}
-$$
+\qquad (2)
+```
 
 where the bar denotes the average over the anchors. Subtracting (2) from (1) cancels the quadratic
 term, as before:
 
-$$
+```math
 2 X_i X + 2 Y_i Y = \big(X_i^2 + Y_i^2\big) - \overline{X_i^2 + Y_i^2} - r_i^2 + \overline{r_i^2}
 \qquad i = 1, \dots, m .
-\tag{3}
-$$
+\qquad (3)
+```
 
 This gives $m$ linear equations, one per anchor, with no anchor singled out.
 
@@ -162,48 +162,48 @@ This gives $m$ linear equations, one per anchor, with no anchor singled out.
 
 Call the right side of (3) $k_i$. The least squares normal equations are
 
-$$
+```math
 \begin{bmatrix} \sum 4 X_i^2 & \sum 4 X_i Y_i \\ \sum 4 X_i Y_i & \sum 4 Y_i^2 \end{bmatrix}
 \begin{bmatrix} X \\ Y \end{bmatrix}
 =
 \begin{bmatrix} \sum 2 X_i k_i \\ \sum 2 Y_i k_i \end{bmatrix} .
-$$
+```
 
 Two simplifications follow from $\sum X_i = \sum Y_i = 0$.
 
 First, the matrix on the left is 4 times the **scatter matrix** of the anchors,
 
-$$
+```math
 S = \begin{bmatrix} S_{xx} & S_{xy} \\ S_{xy} & S_{yy} \end{bmatrix}
 = \begin{bmatrix} \sum X_i^2 & \sum X_i Y_i \\ \sum X_i Y_i & \sum Y_i^2 \end{bmatrix} ,
-$$
+```
 
 which describes only how the anchors are spread out. The measurements do not enter it.
 
 Second, the two averages in $k_i$ are the same for every $i$, so they drop out of $\sum X_i k_i$
 and $\sum Y_i k_i$. Only the per-anchor part remains:
 
-$$
+```math
 \sum_i X_i k_i = \sum_i X_i \big(X_i^2 + Y_i^2 - r_i^2\big) .
-$$
+```
 
-Dividing both sides by 4, the system becomes $S \, [X, Y]^\top = [g_x, g_y]^\top$ with
+Dividing both sides by 4, the system becomes $S [X, Y]^\top = [g_x, g_y]^\top$ with
 
-$$
+```math
 g_x = \tfrac{1}{2} \sum_i X_i \big(X_i^2 + Y_i^2 - r_i^2\big),
 \qquad
 g_y = \tfrac{1}{2} \sum_i Y_i \big(X_i^2 + Y_i^2 - r_i^2\big),
-$$
+```
 
 and inverting the $2 \times 2$ matrix gives the closed form
 
-$$
+```math
 X = \frac{S_{yy}\, g_x - S_{xy}\, g_y}{D},
 \qquad
 Y = \frac{S_{xx}\, g_y - S_{xy}\, g_x}{D},
 \qquad
 D = S_{xx} S_{yy} - S_{xy}^2 .
-$$
+```
 
 The estimate is $x = \bar{x} + X$, $y = \bar{y} + Y$.
 
@@ -243,16 +243,16 @@ Each centered anchor is $(X_i, Y_i) = s_i \mathbf{e}$ for some signed position $
 Writing the unknown as $t \mathbf{e} + h \mathbf{n}$, equation (3) becomes $2 s_i t = k_i$, and
 least squares gives
 
-$$
+```math
 t = \frac{\sum s_i k_i}{2 \sum s_i^2} .
-$$
+```
 
 The distance $h$ from the line then follows from Pythagoras, $r_i^2 = (t - s_i)^2 + h^2$,
 averaged over the anchors:
 
-$$
+```math
 h^2 = \overline{r_i^2 - (t - s_i)^2} .
-$$
+```
 
 The two candidates are $(\bar{x}, \bar{y}) + t \mathbf{e} \pm h \mathbf{n}$, and nothing in the
 measurements can choose between them. The library starts from one of them and reports the other as
@@ -282,21 +282,21 @@ These are the anchors and distances from the README's [Usage](../README.md#usage
 
 **Scatter matrix and right side.**
 
-$$
+```math
 S = \begin{bmatrix} 128.27 & 29.94 \\ 29.94 & 208.68 \end{bmatrix},
 \qquad
 D = 25\,870.98,
 \qquad
 \begin{bmatrix} g_x \\ g_y \end{bmatrix} = \begin{bmatrix} -1744.785 \\ -619.943 \end{bmatrix} .
-$$
+```
 
 **Solve.**
 
-$$
+```math
 X = \frac{208.68 \cdot (-1744.785) - 29.94 \cdot (-619.943)}{25\,870.98} = -13.356,
 \qquad
 Y = \frac{128.27 \cdot (-619.943) - 29.94 \cdot (-1744.785)}{25\,870.98} = -1.055 .
-$$
+```
 
 **Estimate.** $x = 12.85 - 13.356 = -0.506$, $y = -11.3 - 1.055 = -12.355$.
 
