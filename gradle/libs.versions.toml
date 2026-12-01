@@ -1,5 +1,5 @@
 [versions]
-hipparchus = "4.1"
+hipparchus = "5.0"
 jacoco = "0.8.16"
 jsvg = "2.2.0"
 junit = "6.1.3"
