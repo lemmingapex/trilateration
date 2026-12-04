@@ -1,0 +1,552 @@
+{
+  "format": 1,
+  "description": "Distribution quantiles as the Java library computes them (Hipparchus, accurate to about 1e-9). The confidence half-widths use the normal quantile when standard deviations are given and Student's t otherwise, at p = 0.5 + confidence / 2. The SVG confidence ellipse's squared radius is the chi-square quantile with 2 degrees of freedom when the noise is known (degreesOfFreedom Infinity), otherwise 2 F(2, degreesOfFreedom).",
+  "normal": [
+    { "p": 0.6, "x": 0.253347103136 },
+    { "p": 0.75, "x": 0.674489750196 },
+    { "p": 0.8, "x": 0.841621233573 },
+    { "p": 0.84, "x": 0.99445788321 },
+    { "p": 0.9, "x": 1.28155156554 },
+    { "p": 0.95, "x": 1.64485362695 },
+    { "p": 0.975, "x": 1.95996398454 },
+    { "p": 0.99, "x": 2.32634787404 },
+    { "p": 0.995, "x": 2.57582930355 },
+    { "p": 0.9995, "x": 3.29052673149 }
+  ],
+  "studentT": [
+    { "degreesOfFreedom": 0.3, "p": 0.6, "x": 0.502301281973 },
+    { "degreesOfFreedom": 0.3, "p": 0.75, "x": 3.02733694086 },
+    { "degreesOfFreedom": 0.3, "p": 0.8, "x": 6.41457680169 },
+    { "degreesOfFreedom": 0.3, "p": 0.84, "x": 13.5173721809 },
+    { "degreesOfFreedom": 0.3, "p": 0.9, "x": 64.7865456372 },
+    { "degreesOfFreedom": 0.3, "p": 0.95, "x": 653.020521029 },
+    { "degreesOfFreedom": 0.3, "p": 0.975, "x": 6582.0356994 },
+    { "degreesOfFreedom": 0.3, "p": 0.99, "x": 139581.200706 },
+    { "degreesOfFreedom": 0.3, "p": 0.995, "x": 1406890.34352 },
+    { "degreesOfFreedom": 0.3, "p": 0.9995, "x": 3031053361.15 },
+    { "degreesOfFreedom": 0.5, "p": 0.6, "x": 0.397975426776 },
+    { "degreesOfFreedom": 0.5, "p": 0.75, "x": 1.55377397402 },
+    { "degreesOfFreedom": 0.5, "p": 0.8, "x": 2.51271795374 },
+    { "degreesOfFreedom": 0.5, "p": 0.84, "x": 3.98016230314 },
+    { "degreesOfFreedom": 0.5, "p": 0.9, "x": 10.2703244102 },
+    { "degreesOfFreedom": 0.5, "p": 0.95, "x": 41.1360000929 },
+    { "degreesOfFreedom": 0.5, "p": 0.975, "x": 164.55767348 },
+    { "degreesOfFreedom": 0.5, "p": 0.99, "x": 1028.49101047 },
+    { "degreesOfFreedom": 0.5, "p": 0.995, "x": 4113.9645888 },
+    { "degreesOfFreedom": 0.5, "p": 0.9995, "x": 411396.462526 },
+    { "degreesOfFreedom": 1, "p": 0.6, "x": 0.324919696234 },
+    { "degreesOfFreedom": 1, "p": 0.75, "x": 1 },
+    { "degreesOfFreedom": 1, "p": 0.8, "x": 1.37638192047 },
+    { "degreesOfFreedom": 1, "p": 0.84, "x": 1.81899324728 },
+    { "degreesOfFreedom": 1, "p": 0.9, "x": 3.07768353718 },
+    { "degreesOfFreedom": 1, "p": 0.95, "x": 6.31375151468 },
+    { "degreesOfFreedom": 1, "p": 0.975, "x": 12.7062047362 },
+    { "degreesOfFreedom": 1, "p": 0.99, "x": 31.8205159538 },
+    { "degreesOfFreedom": 1, "p": 0.995, "x": 63.6567411629 },
+    { "degreesOfFreedom": 1, "p": 0.9995, "x": 636.619248769 },
+    { "degreesOfFreedom": 1.5, "p": 0.6, "x": 0.30074539257 },
+    { "degreesOfFreedom": 1.5, "p": 0.75, "x": 0.872594662542 },
+    { "degreesOfFreedom": 1.5, "p": 0.8, "x": 1.1533643783 },
+    { "degreesOfFreedom": 1.5, "p": 0.84, "x": 1.45488165667 },
+    { "degreesOfFreedom": 1.5, "p": 0.9, "x": 2.19639841755 },
+    { "degreesOfFreedom": 1.5, "p": 0.95, "x": 3.7051808201 },
+    { "degreesOfFreedom": 1.5, "p": 0.975, "x": 6.0166631046 },
+    { "degreesOfFreedom": 1.5, "p": 0.99, "x": 11.1973161796 },
+    { "degreesOfFreedom": 1.5, "p": 0.995, "x": 17.8203105145 },
+    { "degreesOfFreedom": 1.5, "p": 0.9995, "x": 82.8474467037 },
+    { "degreesOfFreedom": 2, "p": 0.6, "x": 0.288675134595 },
+    { "degreesOfFreedom": 2, "p": 0.75, "x": 0.816496580928 },
+    { "degreesOfFreedom": 2, "p": 0.8, "x": 1.06066017179 },
+    { "degreesOfFreedom": 2, "p": 0.84, "x": 1.31157847468 },
+    { "degreesOfFreedom": 2, "p": 0.9, "x": 1.88561808316 },
+    { "degreesOfFreedom": 2, "p": 0.95, "x": 2.91998558035 },
+    { "degreesOfFreedom": 2, "p": 0.975, "x": 4.3026527297 },
+    { "degreesOfFreedom": 2, "p": 0.99, "x": 6.96455673428 },
+    { "degreesOfFreedom": 2, "p": 0.995, "x": 9.92484320096 },
+    { "degreesOfFreedom": 2, "p": 0.9995, "x": 31.5990545764 },
+    { "degreesOfFreedom": 2.5, "p": 0.6, "x": 0.281459513033 },
+    { "degreesOfFreedom": 2.5, "p": 0.75, "x": 0.785013683434 },
+    { "degreesOfFreedom": 2.5, "p": 0.8, "x": 1.01016387486 },
+    { "degreesOfFreedom": 2.5, "p": 0.84, "x": 1.23571564825 },
+    { "degreesOfFreedom": 2.5, "p": 0.9, "x": 1.7302509292 },
+    { "degreesOfFreedom": 2.5, "p": 0.95, "x": 2.55821861414 },
+    { "degreesOfFreedom": 2.5, "p": 0.975, "x": 3.574654842 },
+    { "degreesOfFreedom": 2.5, "p": 0.99, "x": 5.35311117299 },
+    { "degreesOfFreedom": 2.5, "p": 0.995, "x": 7.16372813895 },
+    { "degreesOfFreedom": 2.5, "p": 0.9995, "x": 18.2778935283 },
+    { "degreesOfFreedom": 3, "p": 0.6, "x": 0.276670662332 },
+    { "degreesOfFreedom": 3, "p": 0.75, "x": 0.764892328404 },
+    { "degreesOfFreedom": 3, "p": 0.8, "x": 0.978472312303 },
+    { "degreesOfFreedom": 3, "p": 0.84, "x": 1.18892863648 },
+    { "degreesOfFreedom": 3, "p": 0.9, "x": 1.6377443537 },
+    { "degreesOfFreedom": 3, "p": 0.95, "x": 2.3533634348 },
+    { "degreesOfFreedom": 3, "p": 0.975, "x": 3.18244630486 },
+    { "degreesOfFreedom": 3, "p": 0.99, "x": 4.54070285865 },
+    { "degreesOfFreedom": 3, "p": 0.995, "x": 5.84090930974 },
+    { "degreesOfFreedom": 3, "p": 0.9995, "x": 12.9239786367 },
+    { "degreesOfFreedom": 4, "p": 0.6, "x": 0.270722294708 },
+    { "degreesOfFreedom": 4, "p": 0.75, "x": 0.740697084463 },
+    { "degreesOfFreedom": 4, "p": 0.8, "x": 0.940964577235 },
+    { "degreesOfFreedom": 4, "p": 0.84, "x": 1.13439663797 },
+    { "degreesOfFreedom": 4, "p": 0.9, "x": 1.53320627406 },
+    { "degreesOfFreedom": 4, "p": 0.95, "x": 2.13184678595 },
+    { "degreesOfFreedom": 4, "p": 0.975, "x": 2.77644510502 },
+    { "degreesOfFreedom": 4, "p": 0.99, "x": 3.74694738798 },
+    { "degreesOfFreedom": 4, "p": 0.995, "x": 4.60409487135 },
+    { "degreesOfFreedom": 4, "p": 0.9995, "x": 8.61030158138 },
+    { "degreesOfFreedom": 5, "p": 0.6, "x": 0.267180865702 },
+    { "degreesOfFreedom": 5, "p": 0.75, "x": 0.726686843801 },
+    { "degreesOfFreedom": 5, "p": 0.8, "x": 0.919543780446 },
+    { "degreesOfFreedom": 5, "p": 0.84, "x": 1.10366827296 },
+    { "degreesOfFreedom": 5, "p": 0.9, "x": 1.47588404838 },
+    { "degreesOfFreedom": 5, "p": 0.95, "x": 2.01504837363 },
+    { "degreesOfFreedom": 5, "p": 0.975, "x": 2.57058183564 },
+    { "degreesOfFreedom": 5, "p": 0.99, "x": 3.36492999891 },
+    { "degreesOfFreedom": 5, "p": 0.995, "x": 4.0321429836 },
+    { "degreesOfFreedom": 5, "p": 0.9995, "x": 6.86882662588 },
+    { "degreesOfFreedom": 7.3, "p": 0.6, "x": 0.262756805251 },
+    { "degreesOfFreedom": 7.3, "p": 0.75, "x": 0.709573020468 },
+    { "degreesOfFreedom": 7.3, "p": 0.8, "x": 0.89367135718 },
+    { "degreesOfFreedom": 7.3, "p": 0.84, "x": 1.06695984068 },
+    { "degreesOfFreedom": 7.3, "p": 0.9, "x": 1.40892231774 },
+    { "degreesOfFreedom": 7.3, "p": 0.95, "x": 1.88293001797 },
+    { "degreesOfFreedom": 7.3, "p": 0.975, "x": 2.34506673655 },
+    { "degreesOfFreedom": 7.3, "p": 0.99, "x": 2.96394044767 },
+    { "degreesOfFreedom": 7.3, "p": 0.995, "x": 3.45103165571 },
+    { "degreesOfFreedom": 7.3, "p": 0.9995, "x": 5.28321175894 },
+    { "degreesOfFreedom": 10, "p": 0.6, "x": 0.260184829492 },
+    { "degreesOfFreedom": 10, "p": 0.75, "x": 0.699812061485 },
+    { "degreesOfFreedom": 10, "p": 0.8, "x": 0.879057828705 },
+    { "degreesOfFreedom": 10, "p": 0.84, "x": 1.0464226105 },
+    { "degreesOfFreedom": 10, "p": 0.9, "x": 1.37218364111 },
+    { "degreesOfFreedom": 10, "p": 0.95, "x": 1.81246112282 },
+    { "degreesOfFreedom": 10, "p": 0.975, "x": 2.22813885199 },
+    { "degreesOfFreedom": 10, "p": 0.99, "x": 2.76376945811 },
+    { "degreesOfFreedom": 10, "p": 0.995, "x": 3.16927267262 },
+    { "degreesOfFreedom": 10, "p": 0.9995, "x": 4.58689385871 },
+    { "degreesOfFreedom": 30, "p": 0.6, "x": 0.255605364952 },
+    { "degreesOfFreedom": 30, "p": 0.75, "x": 0.682755693321 },
+    { "degreesOfFreedom": 30, "p": 0.8, "x": 0.853767261471 },
+    { "degreesOfFreedom": 30, "p": 0.84, "x": 1.01121574539 },
+    { "degreesOfFreedom": 30, "p": 0.9, "x": 1.31041502539 },
+    { "degreesOfFreedom": 30, "p": 0.95, "x": 1.69726088659 },
+    { "degreesOfFreedom": 30, "p": 0.975, "x": 2.0422724563 },
+    { "degreesOfFreedom": 30, "p": 0.99, "x": 2.45726154238 },
+    { "degreesOfFreedom": 30, "p": 0.995, "x": 2.74999565357 },
+    { "degreesOfFreedom": 30, "p": 0.9995, "x": 3.64595863504 },
+    { "degreesOfFreedom": 100, "p": 0.6, "x": 0.254022182458 },
+    { "degreesOfFreedom": 100, "p": 0.75, "x": 0.676951043011 },
+    { "degreesOfFreedom": 100, "p": 0.8, "x": 0.845230424491 },
+    { "degreesOfFreedom": 100, "p": 0.84, "x": 0.999427316626 },
+    { "degreesOfFreedom": 100, "p": 0.9, "x": 1.29007476135 },
+    { "degreesOfFreedom": 100, "p": 0.95, "x": 1.66023432609 },
+    { "degreesOfFreedom": 100, "p": 0.975, "x": 1.98397151837 },
+    { "degreesOfFreedom": 100, "p": 0.99, "x": 2.36421736624 },
+    { "degreesOfFreedom": 100, "p": 0.995, "x": 2.62589052144 },
+    { "degreesOfFreedom": 100, "p": 0.9995, "x": 3.39049131116 },
+    { "degreesOfFreedom": 1000, "p": 0.6, "x": 0.25341451584 },
+    { "degreesOfFreedom": 1000, "p": 0.75, "x": 0.674735164607 },
+    { "degreesOfFreedom": 1000, "p": 0.8, "x": 0.841980822162 },
+    { "degreesOfFreedom": 1000, "p": 0.84, "x": 0.994952609791 },
+    { "degreesOfFreedom": 1000, "p": 0.9, "x": 1.28239872146 },
+    { "degreesOfFreedom": 1000, "p": 0.95, "x": 1.64637881729 },
+    { "degreesOfFreedom": 1000, "p": 0.975, "x": 1.96233908037 },
+    { "degreesOfFreedom": 1000, "p": 0.99, "x": 2.33008267494 },
+    { "degreesOfFreedom": 1000, "p": 0.995, "x": 2.58075469807 },
+    { "degreesOfFreedom": 1000, "p": 0.9995, "x": 3.30028264845 }
+  ],
+  "f": [
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.3,
+      "p": 0.5,
+      "x": 15.0890500989
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.3,
+      "p": 0.68,
+      "x": 298.451100223
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.3,
+      "p": 0.9,
+      "x": 696238.17513
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.3,
+      "p": 0.95,
+      "x": 70733408.8616
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.3,
+      "p": 0.99,
+      "x": 3226285015310
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.5,
+      "p": 0.5,
+      "x": 3.74999999982
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.5,
+      "p": 0.68,
+      "x": 23.5918579102
+    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 0.5, "p": 0.9, "x": 2499.75 },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.5,
+      "p": 0.95,
+      "x": 39999.7499997
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 0.5,
+      "p": 0.99,
+      "x": 24999999.7632
+    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.5, "x": 1.5 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.68, "x": 4.3828125 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.9, "x": 49.5 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.95, "x": 199.5 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.99, "x": 4999.5 },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1.5,
+      "p": 0.5,
+      "x": 1.13988157484
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1.5,
+      "p": 0.68,
+      "x": 2.67658328735
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1.5,
+      "p": 0.9,
+      "x": 15.4082601752
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1.5,
+      "p": 0.95,
+      "x": 39.9662642489
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1.5,
+      "p": 0.99,
+      "x": 347.369162521
+    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.5, "x": 1 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.68, "x": 2.125 },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2,
+      "p": 0.9,
+      "x": 9.00000000017
+    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.95, "x": 19 },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.99, "x": 99 },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2.5,
+      "p": 0.5,
+      "x": 0.926376408323
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2.5,
+      "p": 0.68,
+      "x": 1.86021226995
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2.5,
+      "p": 0.9,
+      "x": 6.63696680597
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2.5,
+      "p": 0.95,
+      "x": 12.4820067913
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 2.5,
+      "p": 0.99,
+      "x": 48.5133963192
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 3,
+      "p": 0.5,
+      "x": 0.881101577571
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 3,
+      "p": 0.68,
+      "x": 1.70620490002
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 3,
+      "p": 0.9,
+      "x": 5.46238325042
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 3,
+      "p": 0.95,
+      "x": 9.55209449592
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 3,
+      "p": 0.99,
+      "x": 30.8165203505
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 4,
+      "p": 0.5,
+      "x": 0.828427124746
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 4,
+      "p": 0.68,
+      "x": 1.53553390593
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 4,
+      "p": 0.9,
+      "x": 4.32455532036
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 4,
+      "p": 0.95,
+      "x": 6.94427190985
+    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 4, "p": 0.99, "x": 18 },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 5,
+      "p": 0.5,
+      "x": 0.798769776849
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 5,
+      "p": 0.68,
+      "x": 1.443483403
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 5,
+      "p": 0.9,
+      "x": 3.77971607877
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 5,
+      "p": 0.95,
+      "x": 5.78613504359
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 5,
+      "p": 0.99,
+      "x": 13.273933612
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 7.3,
+      "p": 0.5,
+      "x": 0.763334405541
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 7.3,
+      "p": 0.68,
+      "x": 1.33733123381
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 7.3,
+      "p": 0.9,
+      "x": 3.2090736663
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 7.3,
+      "p": 0.95,
+      "x": 4.64353035615
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 7.3,
+      "p": 0.99,
+      "x": 9.2395593314
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 10,
+      "p": 0.5,
+      "x": 0.743491774986
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 10,
+      "p": 0.68,
+      "x": 1.27971607877
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 10,
+      "p": 0.9,
+      "x": 2.92446596231
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 10,
+      "p": 0.95,
+      "x": 4.10282101478
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 10,
+      "p": 0.99,
+      "x": 7.55943215755
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 30,
+      "p": 0.5,
+      "x": 0.709411842291
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 30,
+      "p": 0.68,
+      "x": 1.1838282366
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 30,
+      "p": 0.9,
+      "x": 2.48871601758
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 30,
+      "p": 0.95,
+      "x": 3.31582950101
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 30,
+      "p": 0.99,
+      "x": 5.39034586322
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 100,
+      "p": 0.5,
+      "x": 0.6979739895
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 100,
+      "p": 0.68,
+      "x": 1.15251657512
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 100,
+      "p": 0.9,
+      "x": 2.35642740254
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 100,
+      "p": 0.95,
+      "x": 3.08729589276
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 100,
+      "p": 0.99,
+      "x": 4.82390980716
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1000,
+      "p": 0.5,
+      "x": 0.693627855667
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1000,
+      "p": 0.68,
+      "x": 1.14073358046
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1000,
+      "p": 0.9,
+      "x": 2.3078951392
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1000,
+      "p": 0.95,
+      "x": 3.00472463558
+    },
+    {
+      "numeratorDegreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 1000,
+      "p": 0.99,
+      "x": 4.62644303834
+    }
+  ],
+  "svgEllipse": [
+    { "degreesOfFreedom": 1, "confidence": 0.5, "squaredRadius": 3 },
+    { "degreesOfFreedom": 1, "confidence": 0.68, "squaredRadius": 8.765625 },
+    { "degreesOfFreedom": 1, "confidence": 0.9, "squaredRadius": 99 },
+    { "degreesOfFreedom": 1, "confidence": 0.95, "squaredRadius": 399 },
+    { "degreesOfFreedom": 1, "confidence": 0.99, "squaredRadius": 9999 },
+    { "degreesOfFreedom": 2, "confidence": 0.5, "squaredRadius": 2 },
+    { "degreesOfFreedom": 2, "confidence": 0.68, "squaredRadius": 4.25 },
+    { "degreesOfFreedom": 2, "confidence": 0.9, "squaredRadius": 18.0000000003 },
+    { "degreesOfFreedom": 2, "confidence": 0.95, "squaredRadius": 38 },
+    { "degreesOfFreedom": 2, "confidence": 0.99, "squaredRadius": 198 },
+    { "degreesOfFreedom": 5, "confidence": 0.5, "squaredRadius": 1.5975395537 },
+    { "degreesOfFreedom": 5, "confidence": 0.68, "squaredRadius": 2.886966806 },
+    { "degreesOfFreedom": 5, "confidence": 0.9, "squaredRadius": 7.55943215755 },
+    { "degreesOfFreedom": 5, "confidence": 0.95, "squaredRadius": 11.5722700872 },
+    { "degreesOfFreedom": 5, "confidence": 0.99, "squaredRadius": 26.547867224 },
+    { "degreesOfFreedom": 30, "confidence": 0.5, "squaredRadius": 1.41882368458 },
+    { "degreesOfFreedom": 30, "confidence": 0.68, "squaredRadius": 2.3676564732 },
+    { "degreesOfFreedom": 30, "confidence": 0.9, "squaredRadius": 4.97743203515 },
+    { "degreesOfFreedom": 30, "confidence": 0.95, "squaredRadius": 6.63165900203 },
+    { "degreesOfFreedom": 30, "confidence": 0.99, "squaredRadius": 10.7806917264 },
+    { "degreesOfFreedom": "Infinity", "confidence": 0.5, "squaredRadius": 1.38629436112 },
+    { "degreesOfFreedom": "Infinity", "confidence": 0.68, "squaredRadius": 2.27886856638 },
+    { "degreesOfFreedom": "Infinity", "confidence": 0.9, "squaredRadius": 4.60517018599 },
+    { "degreesOfFreedom": "Infinity", "confidence": 0.95, "squaredRadius": 5.99146454711 },
+    { "degreesOfFreedom": "Infinity", "confidence": 0.99, "squaredRadius": 9.21034037198 }
+  ]
+}

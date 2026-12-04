@@ -48,6 +48,17 @@ jobs:
             exit 1
           fi
 
+      - name: Check test fixtures are up to date
+        if: matrix.java == 25
+        run: |
+          ./gradlew generateFixtures
+          if [ -n "$(git status --porcelain -- fixtures)" ]; then
+            git status --short -- fixtures
+            git diff --stat -- fixtures
+            echo "The fixtures in fixtures/ are stale: run ./gradlew generateFixtures and commit the result."
+            exit 1
+          fi
+
       - name: Upload test and coverage reports
         if: always() && matrix.java == 25
         uses: actions/upload-artifact@v7
