@@ -33,8 +33,9 @@ Every file has a `format` number, increased when a change would break existing r
 
 - **Inputs are exact.** Every input number is written as the shortest decimal that parses back to
   the same double, so parsing it gives exactly the value the Java library was given.
-- **Results are rounded** to 12 significant digits. That is far finer than any tolerance below,
-  and keeps the files stable across processors.
+- **Results are rounded** to 12 significant digits, far finer than any tolerance below. The Java
+  library gives the same results on every platform, so the files do not depend on where they
+  were generated.
 - Non-finite inputs, which occur only in `invalid.json` and `quantiles.json`, are written as the
   strings `"NaN"`, `"Infinity"` and `"-Infinity"`.
 - `null` stands for an absent optional value: no standard deviations, no covariance, no

@@ -21,9 +21,9 @@ import java.util.Map;
 final class Json {
 
     /**
-     * Significant digits of a result. Far finer than any tolerance a comparison needs, and coarse
-     * enough that a last-bit difference in {@code Math.sin} between processors, which can reach
-     * {@link GeodeticFrame} results, almost never changes the text.
+     * Significant digits of a result: far finer than any tolerance a comparison needs. The library
+     * uses {@link StrictMath} wherever {@link Math} could differ between processors, so the results
+     * themselves are the same on every platform.
      */
     static final int SIGNIFICANT_DIGITS = 12;
 

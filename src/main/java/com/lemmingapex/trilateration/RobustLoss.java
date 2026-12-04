@@ -97,7 +97,7 @@ public final class RobustLoss {
         double a = Math.abs(u);
         return switch (kind) {
             case HUBER -> a <= k ? u * u : 2 * k * a - k * k;
-            case CAUCHY -> k * k * Math.log1p((u / k) * (u / k));
+            case CAUCHY -> k * k * StrictMath.log1p((u / k) * (u / k));
             case NONE -> u * u;
         };
     }

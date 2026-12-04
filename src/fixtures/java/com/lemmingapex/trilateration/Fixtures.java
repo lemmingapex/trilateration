@@ -798,7 +798,7 @@ public final class Fixtures {
         double[] target = GeodeticFrame.ecef(40.00105, -105.00095, 1621.5);
         double[] fieldDistances = new double[field.length];
         for (int i = 0; i < field.length; i++) {
-            // Rounded to 0.1 mm, so that the input does not depend on the last bit of Math.sin.
+            // Rounded to 0.1 mm, a realistic precision for a measured distance.
             fieldDistances[i] = round(TrilaterationFunction.distance(GeodeticFrame.ecef(field[i][0], field[i][1], field[i][2]), target), 4);
         }
         solves.add(geodeticSolve("field-3d", "Four anchors at different heights around a field, and a target at "
