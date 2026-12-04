@@ -1,5 +1,6 @@
 {
   // Type-checks the sources and the tests. The tests run directly in Node, which strips the types.
+  // The package smoke test imports the built package, so tsconfig.package.json checks it after a build.
   "compilerOptions": {
     "target": "es2022",
     "lib": ["es2022"],
@@ -18,5 +19,6 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test"]
+  "include": ["src", "test"],
+  "exclude": ["test/package.smoke.ts"]
 }

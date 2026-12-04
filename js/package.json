@@ -38,7 +38,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/**/*.test.ts\"",
-    "test:package": "npm run build && node --test test/package.smoke.ts",
+    "test:package": "npm run build && tsc -p tsconfig.package.json && node --test test/package.smoke.ts",
     "prepack": "npm run build"
   },
   "devDependencies": {

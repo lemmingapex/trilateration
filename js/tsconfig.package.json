@@ -1,0 +1,10 @@
+{
+  // Type-checks the package smoke test against the built declarations in dist/, as a user's project
+  // sees them: run by `npm run test:package` after the build.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": false
+  },
+  "include": ["test/package.smoke.ts"],
+  "exclude": []
+}
