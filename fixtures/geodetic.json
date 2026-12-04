@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "description": "WGS84 conversions: geodetic to Earth-centred, Earth-fixed (ECEF) coordinates, local east-north-up frames, and problems given in latitude and longitude solved through a frame.",
+  "ellipsoid": { "a": 6378137, "b": 6356752.314245179 },
+  "ecef": [
+    { "geodetic": [0, 0, 0], "ecef": [6378137, 0, 0] },
+    { "geodetic": [0, 90, 100], "ecef": [3.90554376313e-10, 6378237, 0] },
+    { "geodetic": [90, 0, 0], "ecef": [3.91862092481e-10, 0, 6356752.31425] },
+    { "geodetic": [-90, 0, 0], "ecef": [3.91862092481e-10, 0, -6356752.31425] },
+    { "geodetic": [33.3, 44.4, 6000], "ecef": [3816209.60449, 3737108.55025, 3485109.57257] },
+    { "geodetic": [-33.86, 151.21, 30], "ecef": [-4646580.9745, 2553423.52442, -3533578.59355] },
+    { "geodetic": [51.48, -0.0015, 45], "ecef": [3980417.73573, -104.207092664, 4967012.17075] },
+    { "geodetic": [-77.85, 166.67, -500], "ecef": [-1310347.02613, 310477.436273, -6212944.42994] },
+    { "geodetic": [12.3, 179.99, 100000], "ecef": [-6330381.81805, 1104.86006755, 1371149.18564] },
+    {
+      "geodetic": [40.0149, -105.2697, 1655],
+      "ecef": [-1288611.47372, -4720176.22959, 4080316.9349]
+    }
+  ],
+  "frames": [
+    {
+      "name": "geographiclib-reference",
+      "description": "The GeographicLib CartConvert documentation example.",
+      "create": { "at": [33, 44, 20] },
+      "origin": [33, 44, 20],
+      "toLocal": [
+        { "geodetic": [33.3, 44.4, 6000], "local": [37288.9731966, 33374.2949469, 5783.64661552] },
+        { "geodetic": [33.3, 44.4], "local": [37254.0799639, 33342.9175457] },
+        { "geodetic": [33, 44, 20], "local": [0, 0, 0] }
+      ],
+      "toGeodetic": [
+        {
+          "local": [37288.97, 33374.29, 5783.64],
+          "geodetic": [33.2999999559, 44.3999999659, 5999.99334008]
+        },
+        { "local": [1000, -2000], "geodetic": [32.9819660316, 44.0106983321] }
+      ]
+    },
+    {
+      "name": "east-north-up",
+      "description": "Points due east, north and up of the origin.",
+      "create": { "at": [45, 10, 200] },
+      "origin": [45, 10, 200],
+      "toLocal": [
+        { "geodetic": [45, 10, 200], "local": [0, 0, 0] },
+        { "geodetic": [45, 10], "local": [0, 0] },
+        {
+          "geodetic": [45, 10, 250],
+          "local": [2.71445088629e-11, 5.14464915113e-10, 49.9999999999]
+        },
+        { "geodetic": [45, 10.001], "local": [78.8493033583, 0.000486552785489] },
+        { "geodetic": [45.001, 10], "local": [-1.29460886455e-10, 111.135277838] }
+      ],
+      "toGeodetic": [
+        { "local": [0, 0, 0], "geodetic": [45, 10, 199.999999999] },
+        { "local": [100, 200], "geodetic": [45.0017996014, 10.0012682817] },
+        { "local": [100, 200, 30], "geodetic": [45.0017995929, 10.0012682758, 230.003923482] },
+        { "local": [-5000, 2500, -10], "geodetic": [45.0224774807, 9.93656300288, 192.447243278] }
+      ]
+    },
+    {
+      "name": "origin-at-surface",
+      "description": "A frame made from a latitude and longitude only: altitude 0.",
+      "create": { "at": [-33.86, 151.21] },
+      "origin": [-33.86, 151.21, 0],
+      "toLocal": [
+        { "geodetic": [-33, 150, 1000], "local": [-113087.694853, 94730.5222745, -707.57096743] },
+        {
+          "geodetic": [-34.5, 152.5, -20],
+          "local": [118463.195879, -71733.7722202, -1523.95523827]
+        },
+        { "geodetic": [-33.85, 151.22], "local": [925.468546709, 1109.15269327] }
+      ],
+      "toGeodetic": [
+        { "local": [12000, -8000, 50], "geodetic": [-33.9320547189, 151.339787035, 66.3118296362] },
+        { "local": [0, 0], "geodetic": [-33.86, 151.21] }
+      ]
+    },
+    {
+      "name": "longitude-wraps-east",
+      "description": "Longitude 190 is normalized to -170.",
+      "create": { "at": [0, 190] },
+      "origin": [0, -170, 0],
+      "toLocal": [
+        { "geodetic": [0.1, -169.9], "local": [11131.9265863, 11057.4220811] },
+        { "geodetic": [0.1, 190.1], "local": [11131.9265863, 11057.4220811] }
+      ],
+      "toGeodetic": [{ "local": [1000, 1000], "geodetic": [0.0090436948073, -169.991016847] }]
+    },
+    {
+      "name": "longitude-wraps-west",
+      "description": "Longitude -540 is normalized to 180.",
+      "create": { "at": [0, -540] },
+      "origin": [0, 180, 0],
+      "toLocal": [
+        { "geodetic": [0, 179.9], "local": [-11131.9434277, 0] },
+        { "geodetic": [0, -179.9], "local": [11131.9434277, 0] }
+      ],
+      "toGeodetic": [{ "local": [-1000, 0], "geodetic": [0, 179.991016847] }]
+    },
+    {
+      "name": "near-pole",
+      "description": "An origin 0.01 degrees from the North Pole.",
+      "create": { "at": [89.99, 45, 35] },
+      "origin": [89.99, 45, 35],
+      "toLocal": [
+        { "geodetic": [89.98, 45, 35], "local": [0, -1116.94589777, -0.0974719169285] },
+        {
+          "geodetic": [89.995, -135, 40],
+          "local": [-1.13686837722e-13, 1675.4201461, 4.78068801489]
+        },
+        { "geodetic": [89.99, 46], "local": [19.4933937884, 0.170116267793] }
+      ],
+      "toGeodetic": [
+        { "local": [1000, 1000, 0], "geodetic": [89.990986001, 128.329790635, 35.1562590648] },
+        { "local": [-2000, 500], "geodetic": [89.9812614593, -27.8564221741] }
+      ]
+    },
+    {
+      "name": "around-antimeridian",
+      "description": "A frame centred on points on both sides of the 180th meridian.",
+      "create": { "around": [[-17, 179.9], [-17, -179.9], [-17.2, 179.9], [-17.2, -179.9]] },
+      "origin": [-17.1000251694, 180, 0],
+      "toLocal": [
+        { "geodetic": [-17, 179.9], "local": [-10648.5776699, 11067.0275119] },
+        { "geodetic": [-17, -179.9], "local": [10648.5776699, 11067.0275119] },
+        { "geodetic": [-17.2, 179.9], "local": [-10637.2185393, -11067.0275119] },
+        { "geodetic": [-17.2, -179.9], "local": [10637.2185393, -11067.0275119] }
+      ],
+      "toGeodetic": [
+        { "local": [0, 0], "geodetic": [-17.1000251694, 180] },
+        { "local": [10000, -5000], "geodetic": [-17.1451825041, -179.906018089] }
+      ]
+    },
+    {
+      "name": "around-3d",
+      "description": "A frame centred on points with altitudes: the origin is at their mean altitude.",
+      "create": { "around": [[1, 2, 100], [1.01, 2.01, 300]] },
+      "origin": [1.00500008285, 2.00500007079, 200],
+      "toLocal": [
+        { "geodetic": [1, 2, 100], "local": [-556.529852384, -552.890539489, -100.048404622] },
+        { "geodetic": [1.01, 2.01, 300], "local": [556.529852384, 552.890539489, 99.9515969019] }
+      ],
+      "toGeodetic": [
+        { "local": [0, 0, 0], "geodetic": [1.00500008285, 2.00500007079, 200] },
+        { "local": [500, -500, 50], "geodetic": [1.00047842471, 2.00949215138, 250.03932685] }
+      ]
+    }
+  ],
+  "solves": [
+    {
+      "name": "readme-2d",
+      "description": "The README's latitude and longitude example.",
+      "anchors": [
+        [40.0149, -105.2697],
+        [40.0152, -105.2689],
+        [40.0143, -105.2685],
+        [40.0141, -105.2696]
+      ],
+      "distances": [51.1, 62.2, 72.3, 73.5],
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "origin": [40.0146250011, -105.269175, 0],
+      "localAnchors": [
+        [-44.8220236673, 30.5346138574],
+        [23.478108381, 63.84499459],
+        [57.6288332565, -36.0862478084],
+        [-36.2849179681, -58.2933606411]
+      ],
+      "point": [-0.446011374317, 6.19335537333],
+      "standardDeviation": [0.400547809373, 0.36325957963],
+      "geodetic": [40.0146807795, -105.269180224]
+    },
+    {
+      "name": "field-3d",
+      "description": "Four anchors at different heights around a field, and a target at (40.00105, -105.00095, 1621.5); distances to 0.1 mm.",
+      "anchors": [
+        [40, -105, 1620],
+        [40.002, -105.0001, 1625],
+        [40.0018, -105.0026, 1631],
+        [39.9999, -105.0024, 1612]
+      ],
+      "distances": [142.0772, 128.1233, 163.984, 178.1641],
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "origin": [40.0009250075, -105.001275, 1622],
+      "localAnchors": [
+        [108.904806482, -102.733250625, -2.00175751478],
+        [100.360405261, 119.392578023, 2.99809166665],
+        [-113.172759147, 97.1802431919, 8.99825553421],
+        [-96.0924525964, -113.83957059, -10.0017409521]
+      ],
+      "point": [27.759645866, 13.8820820451, -0.500323816626],
+      "standardDeviation": [0.0000249104236575, 0.0000395719508811, 0.000686487292908],
+      "geodetic": [40.00105, -105.00095, 1621.49975164]
+    }
+  ]
+}

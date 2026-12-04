@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "description": "SVG renderings of 2D results. Each SVG file is the exact output for the case.",
+  "cases": [
+    {
+      "name": "basic",
+      "description": "Four anchors, default options.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [50.5, 72.3, 63, 80.6],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 480,
+        "confidence": 0.95,
+        "showAlternative": true,
+        "wholeCircles": false,
+        "labels": false,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/basic.svg"
+    },
+    {
+      "name": "every-option",
+      "description": "Non-default value for every option.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [50.5, 72.3, 63, 80.6],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 640,
+        "confidence": 0.99,
+        "showAlternative": true,
+        "wholeCircles": true,
+        "labels": true,
+        "residuals": false,
+        "legend": false
+      },
+      "file": "svg/every-option.svg"
+    },
+    {
+      "name": "known-noise",
+      "description": "Standard deviations given: a chi-square ellipse.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [50.5, 72.3, 63, 80.6],
+        "standardDeviations": [1, 1, 2, 2],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 480,
+        "confidence": 0.95,
+        "showAlternative": true,
+        "wholeCircles": false,
+        "labels": false,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/known-noise.svg"
+    },
+    {
+      "name": "no-covariance",
+      "description": "Two anchors without standard deviations: no ellipse.",
+      "problem": {
+        "positions": [[0, 0], [10, 0]],
+        "distances": [6, 7],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 480,
+        "confidence": 0.95,
+        "showAlternative": true,
+        "wholeCircles": false,
+        "labels": false,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/no-covariance.svg"
+    },
+    {
+      "name": "figure-solution",
+      "description": "The README's lead figure.",
+      "problem": {
+        "positions": [[12, 72], [48, 96], [86, 70], [74, 18], [22, 12]],
+        "distances": [48.9, 42.6, 36.8, 37.7, 54.1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 560,
+        "confidence": 0.95,
+        "showAlternative": true,
+        "wholeCircles": false,
+        "labels": false,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/figure-solution.svg"
+    },
+    {
+      "name": "figure-ambiguous",
+      "description": "The README's ambiguous figure, with labels.",
+      "problem": {
+        "positions": [[0, 0], [50, 0.5], [100, 0], [25, -0.5]],
+        "distances": [50.8, 42.9, 81.7, 41.4],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 520,
+        "confidence": 0.95,
+        "showAlternative": true,
+        "wholeCircles": false,
+        "labels": true,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/figure-ambiguous.svg"
+    },
+    {
+      "name": "alternative-hidden",
+      "description": "The ambiguous figure without its alternative.",
+      "problem": {
+        "positions": [[0, 0], [50, 0.5], [100, 0], [25, -0.5]],
+        "distances": [50.8, 42.9, 81.7, 41.4],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "options": {
+        "width": 520,
+        "confidence": 0.95,
+        "showAlternative": false,
+        "wholeCircles": false,
+        "labels": false,
+        "residuals": true,
+        "legend": true
+      },
+      "file": "svg/alternative-hidden.svg"
+    }
+  ]
+}

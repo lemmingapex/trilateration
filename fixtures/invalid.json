@@ -1,0 +1,469 @@
+{
+  "format": 1,
+  "description": "Inputs that must be rejected. The messages are the Java library's, for reference only.",
+  "cases": [
+    {
+      "name": "no positions",
+      "operation": "problem",
+      "input": {
+        "positions": [],
+        "distances": [],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "At least one position is required."
+    },
+    {
+      "name": "count mismatch",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [1, 2],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "The number of positions (3) does not match the number of distances (2)."
+    },
+    {
+      "name": "zero dimension",
+      "operation": "problem",
+      "input": {
+        "positions": [[], []],
+        "distances": [1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "Positions must have at least one dimension."
+    },
+    {
+      "name": "ragged positions",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [1]],
+        "distances": [1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "All positions must have the same dimension: positions[0] has 2 coordinates but positions[1] has 1."
+    },
+    {
+      "name": "NaN coordinate",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, "NaN"]],
+        "distances": [1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "positions[0][1] must be finite but was NaN."
+    },
+    {
+      "name": "infinite coordinate",
+      "operation": "problem",
+      "input": {
+        "positions": [["Infinity", 0]],
+        "distances": [1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "positions[0][0] must be finite but was Infinity."
+    },
+    {
+      "name": "NaN distance",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": ["NaN", 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "distances[0] must be finite but was NaN."
+    },
+    {
+      "name": "infinite distance",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": ["Infinity", 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "distances[0] must be finite but was Infinity."
+    },
+    {
+      "name": "negative distance",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [-1, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "distances[0] must be non-negative but was -1.0."
+    },
+    {
+      "name": "standard deviation count",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": [1, 1],
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "The number of standard deviations (2) does not match the number of distances (3)."
+    },
+    {
+      "name": "zero standard deviation",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": [1, 0, 1],
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "standardDeviations[1] must be strictly positive but was 0.0."
+    },
+    {
+      "name": "negative standard deviation",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": [1, -1, 1],
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "standardDeviations[1] must be strictly positive but was -1.0."
+    },
+    {
+      "name": "NaN standard deviation",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": [1, "NaN", 1],
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "standardDeviations[1] must be finite but was NaN."
+    },
+    {
+      "name": "infinite standard deviation",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": [1, "Infinity", 1],
+        "initialGuess": null
+      },
+      "error": "IllegalArgumentException",
+      "message": "standardDeviations[1] must be finite but was Infinity."
+    },
+    {
+      "name": "initial guess dimension",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": [1, 2, 3]
+      },
+      "error": "IllegalArgumentException",
+      "message": "The initial guess has dimension 3 but the positions have dimension 2."
+    },
+    {
+      "name": "NaN initial guess",
+      "operation": "problem",
+      "input": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": ["NaN", 0]
+      },
+      "error": "IllegalArgumentException",
+      "message": "initialGuess[0] must be finite but was NaN."
+    },
+    {
+      "name": "zero maxEvaluations",
+      "operation": "solverSettings",
+      "input": { "maxEvaluations": 0 },
+      "error": "IllegalArgumentException",
+      "message": "maxEvaluations must be at least 1 but was 0."
+    },
+    {
+      "name": "negative maxEvaluations",
+      "operation": "solverSettings",
+      "input": { "maxEvaluations": -1 },
+      "error": "IllegalArgumentException",
+      "message": "maxEvaluations must be at least 1 but was -1."
+    },
+    {
+      "name": "negative costRelativeTolerance",
+      "operation": "solverSettings",
+      "input": { "costRelativeTolerance": -1 },
+      "error": "IllegalArgumentException",
+      "message": "costRelativeTolerance must be finite and non-negative but was -1.0."
+    },
+    {
+      "name": "infinite costRelativeTolerance",
+      "operation": "solverSettings",
+      "input": { "costRelativeTolerance": "Infinity" },
+      "error": "IllegalArgumentException",
+      "message": "costRelativeTolerance must be finite and non-negative but was Infinity."
+    },
+    {
+      "name": "NaN parameterRelativeTolerance",
+      "operation": "solverSettings",
+      "input": { "parameterRelativeTolerance": "NaN" },
+      "error": "IllegalArgumentException",
+      "message": "parameterRelativeTolerance must be finite and non-negative but was NaN."
+    },
+    {
+      "name": "huber k 0.0",
+      "operation": "robustLoss",
+      "input": { "type": "huber", "k": 0 },
+      "error": "IllegalArgumentException",
+      "message": "The tuning constant must be finite and strictly positive but was 0.0."
+    },
+    {
+      "name": "huber k -1.0",
+      "operation": "robustLoss",
+      "input": { "type": "huber", "k": -1 },
+      "error": "IllegalArgumentException",
+      "message": "The tuning constant must be finite and strictly positive but was -1.0."
+    },
+    {
+      "name": "cauchy k Infinity",
+      "operation": "robustLoss",
+      "input": { "type": "cauchy", "k": "Infinity" },
+      "error": "IllegalArgumentException",
+      "message": "The tuning constant must be finite and strictly positive but was Infinity."
+    },
+    {
+      "name": "cauchy k NaN",
+      "operation": "robustLoss",
+      "input": { "type": "cauchy", "k": "NaN" },
+      "error": "IllegalArgumentException",
+      "message": "The tuning constant must be finite and strictly positive but was NaN."
+    },
+    {
+      "name": "confidence 0.0",
+      "operation": "confidenceHalfWidths",
+      "input": {
+        "problem": {
+          "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+          "distances": [67.3, 92, 49.6, 80.1],
+          "standardDeviations": null,
+          "initialGuess": null
+        },
+        "confidence": 0
+      },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was 0.0."
+    },
+    {
+      "name": "confidence 1.0",
+      "operation": "confidenceHalfWidths",
+      "input": {
+        "problem": {
+          "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+          "distances": [67.3, 92, 49.6, 80.1],
+          "standardDeviations": null,
+          "initialGuess": null
+        },
+        "confidence": 1
+      },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was 1.0."
+    },
+    {
+      "name": "confidence -0.5",
+      "operation": "confidenceHalfWidths",
+      "input": {
+        "problem": {
+          "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+          "distances": [67.3, 92, 49.6, 80.1],
+          "standardDeviations": null,
+          "initialGuess": null
+        },
+        "confidence": -0.5
+      },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was -0.5."
+    },
+    {
+      "name": "confidence 1.5",
+      "operation": "confidenceHalfWidths",
+      "input": {
+        "problem": {
+          "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+          "distances": [67.3, 92, 49.6, 80.1],
+          "standardDeviations": null,
+          "initialGuess": null
+        },
+        "confidence": 1.5
+      },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was 1.5."
+    },
+    {
+      "name": "confidence NaN",
+      "operation": "confidenceHalfWidths",
+      "input": {
+        "problem": {
+          "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+          "distances": [67.3, 92, 49.6, 80.1],
+          "standardDeviations": null,
+          "initialGuess": null
+        },
+        "confidence": "NaN"
+      },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was NaN."
+    },
+    {
+      "name": "frame at [91.0, 0.0, 0.0]",
+      "operation": "geodeticFrameAt",
+      "input": [91, 0, 0],
+      "error": "IllegalArgumentException",
+      "message": "origin has latitude 91.0, outside [-90, 90]."
+    },
+    {
+      "name": "frame at [-90.5, 0.0, 0.0]",
+      "operation": "geodeticFrameAt",
+      "input": [-90.5, 0, 0],
+      "error": "IllegalArgumentException",
+      "message": "origin has latitude -90.5, outside [-90, 90]."
+    },
+    {
+      "name": "frame at [NaN, 0.0, 0.0]",
+      "operation": "geodeticFrameAt",
+      "input": ["NaN", 0, 0],
+      "error": "IllegalArgumentException",
+      "message": "origin[0] must be finite but was NaN."
+    },
+    {
+      "name": "frame at [0.0, Infinity, 0.0]",
+      "operation": "geodeticFrameAt",
+      "input": [0, "Infinity", 0],
+      "error": "IllegalArgumentException",
+      "message": "origin[1] must be finite but was Infinity."
+    },
+    {
+      "name": "frame at [0.0, 0.0, NaN]",
+      "operation": "geodeticFrameAt",
+      "input": [0, 0, "NaN"],
+      "error": "IllegalArgumentException",
+      "message": "origin[2] must be finite but was NaN."
+    },
+    {
+      "name": "frame around: no points",
+      "operation": "geodeticFrameAround",
+      "input": [],
+      "error": "IllegalArgumentException",
+      "message": "At least one point is required."
+    },
+    {
+      "name": "frame around: mixed lengths",
+      "operation": "geodeticFrameAround",
+      "input": [[1, 2], [1, 2, 3]],
+      "error": "IllegalArgumentException",
+      "message": "All points must have the same length: points[0] has 2 values but points[1] has 3."
+    },
+    {
+      "name": "frame around: one value",
+      "operation": "geodeticFrameAround",
+      "input": [[1]],
+      "error": "IllegalArgumentException",
+      "message": "points[0] needs a latitude, a longitude and optionally an altitude, but had 1 values."
+    },
+    {
+      "name": "frame around: four values",
+      "operation": "geodeticFrameAround",
+      "input": [[1, 2, 3, 4]],
+      "error": "IllegalArgumentException",
+      "message": "points[0] needs a latitude, a longitude and optionally an altitude, but had 4 values."
+    },
+    {
+      "name": "frame around: opposite sides of the globe",
+      "operation": "geodeticFrameAround",
+      "input": [[0, 0], [0, 180]],
+      "error": "IllegalArgumentException",
+      "message": "The points are spread over too much of the globe for a local frame."
+    },
+    {
+      "name": "frame around: latitude out of range",
+      "operation": "geodeticFrameAround",
+      "input": [[95, 0]],
+      "error": "IllegalArgumentException",
+      "message": "points[0] has latitude 95.0, outside [-90, 90]."
+    },
+    {
+      "name": "toLocal [45.0]",
+      "operation": "geodeticToLocal",
+      "input": { "frame": [45, 10, 200], "point": [45] },
+      "error": "IllegalArgumentException",
+      "message": "point needs a latitude, a longitude and optionally an altitude, but had 1 values."
+    },
+    {
+      "name": "toLocal [45.0, 10.0, 0.0, 0.0]",
+      "operation": "geodeticToLocal",
+      "input": { "frame": [45, 10, 200], "point": [45, 10, 0, 0] },
+      "error": "IllegalArgumentException",
+      "message": "point needs a latitude, a longitude and optionally an altitude, but had 4 values."
+    },
+    {
+      "name": "toLocal [NaN, 10.0]",
+      "operation": "geodeticToLocal",
+      "input": { "frame": [45, 10, 200], "point": ["NaN", 10] },
+      "error": "IllegalArgumentException",
+      "message": "point[0] must be finite but was NaN."
+    },
+    {
+      "name": "toLocal [45.0, 10.0, Infinity]",
+      "operation": "geodeticToLocal",
+      "input": { "frame": [45, 10, 200], "point": [45, 10, "Infinity"] },
+      "error": "IllegalArgumentException",
+      "message": "point[2] must be finite but was Infinity."
+    },
+    {
+      "name": "SVG width below 160",
+      "operation": "svgOptions",
+      "input": { "width": 100 },
+      "error": "IllegalArgumentException",
+      "message": "width must be at least 160 pixels but was 100."
+    },
+    {
+      "name": "SVG confidence 0.0",
+      "operation": "svgOptions",
+      "input": { "confidence": 0 },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was 0.0."
+    },
+    {
+      "name": "SVG confidence 1.0",
+      "operation": "svgOptions",
+      "input": { "confidence": 1 },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was 1.0."
+    },
+    {
+      "name": "SVG confidence NaN",
+      "operation": "svgOptions",
+      "input": { "confidence": "NaN" },
+      "error": "IllegalArgumentException",
+      "message": "confidence must be strictly between 0 and 1 but was NaN."
+    }
+  ]
+}

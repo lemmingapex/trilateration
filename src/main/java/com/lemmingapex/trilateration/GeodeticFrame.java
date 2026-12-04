@@ -38,6 +38,9 @@ import java.util.Objects;
  */
 public final class GeodeticFrame {
 
+    // Trigonometry uses StrictMath, whose results are the same on every platform. Math may differ
+    // in the last bit between processors, and solving amplifies that difference.
+
     /** WGS84 semi-major axis, in metres. */
     static final double A = 6378137.0;
     /** WGS84 flattening. */
@@ -65,10 +68,10 @@ public final class GeodeticFrame {
         this.origin = ecef(latitude, longitude, altitude);
         double phi = Math.toRadians(latitude);
         double lambda = Math.toRadians(longitude);
-        this.sinLat = Math.sin(phi);
-        this.cosLat = Math.cos(phi);
-        this.sinLon = Math.sin(lambda);
-        this.cosLon = Math.cos(lambda);
+        this.sinLat = StrictMath.sin(phi);
+        this.cosLat = StrictMath.cos(phi);
+        this.sinLon = StrictMath.sin(lambda);
+        this.cosLon = StrictMath.cos(lambda);
     }
 
     /**
@@ -272,12 +275,12 @@ public final class GeodeticFrame {
     static double[] ecef(double latitude, double longitude, double altitude) {
         double phi = Math.toRadians(latitude);
         double lambda = Math.toRadians(longitude);
-        double sinPhi = Math.sin(phi);
-        double cosPhi = Math.cos(phi);
+        double sinPhi = StrictMath.sin(phi);
+        double cosPhi = StrictMath.cos(phi);
         double n = A / Math.sqrt(1 - E2 * sinPhi * sinPhi);
         return new double[] {
-            (n + altitude) * cosPhi * Math.cos(lambda),
-            (n + altitude) * cosPhi * Math.sin(lambda),
+            (n + altitude) * cosPhi * StrictMath.cos(lambda),
+            (n + altitude) * cosPhi * StrictMath.sin(lambda),
             (n * (1 - E2) + altitude) * sinPhi,
         };
     }
@@ -300,7 +303,7 @@ public final class GeodeticFrame {
         double f = 54 * b2 * z2;
         double g = p2 + (1 - E2) * z2 - E2 * (a2 - b2);
         double c = E2 * E2 * f * p2 / (g * g * g);
-        double s = Math.cbrt(1 + c + Math.sqrt(c * c + 2 * c));
+        double s = StrictMath.cbrt(1 + c + Math.sqrt(c * c + 2 * c));
         double k = s + 1 + 1 / s;
         double pp = f / (3 * k * k * g * g);
         double q = Math.sqrt(1 + 2 * E2 * E2 * pp);
@@ -311,8 +314,8 @@ public final class GeodeticFrame {
         double v = Math.sqrt(t * t + (1 - E2) * z2);
         double z0 = b2 * z / (A * v);
         double height = u * (1 - b2 / (A * v));
-        double latitude = Math.toDegrees(Math.atan2(z + EP2 * z0, p));
-        double longitude = Math.toDegrees(Math.atan2(y, x));
+        double latitude = Math.toDegrees(StrictMath.atan2(z + EP2 * z0, p));
+        double longitude = Math.toDegrees(StrictMath.atan2(y, x));
         return new double[] {latitude, longitude, height};
     }
 

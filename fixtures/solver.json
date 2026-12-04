@@ -1,0 +1,4167 @@
+{
+  "format": 1,
+  "description": "Solver cases: a problem and solver settings, and the result, or the error, they give.",
+  "cases": [
+    {
+      "name": "1d-exact",
+      "description": "Three anchors on a line in 1D, exact distances.",
+      "problem": {
+        "positions": [[1], [2], [3]],
+        "distances": [1.1, 0.1, 0.9],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2.1],
+        "residuals": [0, 8.32667268469e-17, -1.11022302463e-16],
+        "rms": 8.0123445266e-17,
+        "covariance": [[3.20988324065e-33]],
+        "standardDeviation": [5.66558314796e-17],
+        "confidenceHalfWidths": {
+          "0.5": [4.62592926927e-17],
+          "0.95": [2.43770367969e-16],
+          "0.99": [5.62300243855e-16]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 4,
+        "evaluations": 6
+      },
+      "trace": {
+        "linearEstimate": [2.1],
+        "rank": 1,
+        "centroid": [2],
+        "flattestDirection": [1],
+        "runStarts": [[2.1], [1.9]]
+      }
+    },
+    {
+      "name": "1d-exact-large-coordinates",
+      "description": "The 1D case scaled by 1000.",
+      "problem": {
+        "positions": [[1000], [2000], [3000]],
+        "distances": [1100, 100, 900],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2100],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0]],
+        "standardDeviation": [0],
+        "confidenceHalfWidths": { "0.5": [0], "0.95": [0], "0.99": [0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 4,
+        "evaluations": 4
+      },
+      "trace": {
+        "linearEstimate": [2100],
+        "rank": 1,
+        "centroid": [2000],
+        "flattestDirection": [1],
+        "runStarts": [[2100], [1900]]
+      }
+    },
+    {
+      "name": "1d-inexact",
+      "description": "1D with every distance 10 too long.",
+      "problem": {
+        "positions": [[1000], [2000], [3000]],
+        "distances": [1110, 110, 910],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2103.33333333],
+        "residuals": [-6.66666666667, -6.66666666667, -13.3333333333],
+        "rms": 9.42809041582,
+        "covariance": [[44.4444444444]],
+        "standardDeviation": [6.66666666667],
+        "confidenceHalfWidths": {
+          "0.5": [5.44331053952],
+          "0.95": [28.6843515313],
+          "0.99": [66.1656213397]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 5,
+        "evaluations": 5
+      },
+      "trace": {
+        "linearEstimate": [2101],
+        "rank": 1,
+        "centroid": [2000],
+        "flattestDirection": [1],
+        "runStarts": [[2101], [1896.66666667]]
+      }
+    },
+    {
+      "name": "2d-exact-1",
+      "description": "Three anchors, exact distances.",
+      "problem": {
+        "positions": [[1, 1], [3, 1], [2, 2]],
+        "distances": [1, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 6,
+        "evaluations": 6
+      },
+      "trace": {
+        "linearEstimate": [2, 1],
+        "rank": 2,
+        "centroid": [2, 1.33333333333],
+        "flattestDirection": [0, 1],
+        "runStarts": [[2, 1], [2, 1.66666666667]]
+      }
+    },
+    {
+      "name": "2d-exact-2",
+      "description": "Three anchors, exact distances, solution outside the anchors.",
+      "problem": {
+        "positions": [[0, 0], [-1, 0], [0, -1]],
+        "distances": [1.4142135623730951, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [-1, -1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 6,
+        "evaluations": 8
+      },
+      "trace": {
+        "linearEstimate": [-1, -1],
+        "rank": 2,
+        "centroid": [-0.333333333333, -0.333333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[-1, -1], [0.333333333333, 0.333333333333]]
+      }
+    },
+    {
+      "name": "2d-exact-3",
+      "description": "The previous case mirrored and scaled by 1000.",
+      "problem": {
+        "positions": [[0, 0], [1000, 0], [0, 1000]],
+        "distances": [1414.213562373095, 1000, 1000],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [1000, 1000],
+        "residuals": [0, 1.13686837722e-13, 1.13686837722e-13],
+        "rms": 9.28249142962e-14,
+        "covariance": [
+          [1.93870456067e-26, -6.46234853557e-27],
+          [-6.46234853557e-27, 1.93870456067e-26]
+        ],
+        "standardDeviation": [1.39237371444e-13, 1.39237371444e-13],
+        "confidenceHalfWidths": {
+          "0.5": [1.39237371444e-13, 1.39237371444e-13],
+          "0.95": [1.7691785485e-12, 1.7691785485e-12],
+          "0.99": [8.86339731423e-12, 8.86339731423e-12]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 6,
+        "evaluations": 8
+      },
+      "trace": {
+        "linearEstimate": [1000, 1000],
+        "rank": 2,
+        "centroid": [333.333333333, 333.333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[1000, 1000], [-333.333333333, -333.333333333]]
+      }
+    },
+    {
+      "name": "2d-four-anchors",
+      "description": "Four anchors, distances rounded to 0.01.",
+      "problem": {
+        "positions": [[1, 1], [1, 3], [8, 8], [2, 2]],
+        "distances": [5, 5, 6.36, 3.9],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [5.89930131383, 1.99719685936],
+        "residuals": [-0.000244511974326, 0.000876673405627, -0.000237385297437, -0.000697678601879],
+        "rms": 0.000585544527914,
+        "covariance": [
+          [0.000000234027304181, -7.47340545439e-8],
+          [-7.47340545439e-8, 0.000000730153390288]
+        ],
+        "standardDeviation": [0.000483763686299, 0.000854490134693],
+        "confidenceHalfWidths": {
+          "0.5": [0.00039499139584, 0.000697688273413],
+          "0.95": [0.00208146714538, 0.00367657431054],
+          "0.99": [0.00480127873283, 0.00848068060359]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 12
+      },
+      "trace": {
+        "linearEstimate": [5.89618604651, 2.00035581395],
+        "rank": 2,
+        "centroid": [3, 3.5],
+        "flattestDirection": [0.677109488985, -0.735882286733],
+        "runStarts": [[5.89618604651, 2.00035581395], [1.74316177356, 6.51408743411]]
+      }
+    },
+    {
+      "name": "2d-three-anchors-rounded",
+      "description": "Three anchors, distances rounded to 0.01.",
+      "problem": {
+        "positions": [[5, -6], [13, -15], [21, -3]],
+        "distances": [8.06, 13.97, 23.32],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [-0.597669843751, -11.7982013611],
+        "residuals": [-0.000654697554342, -0.000456710993669, 0.000971031905543],
+        "rms": 0.000725744854381,
+        "covariance": [
+          [0.000000909397257582, -0.000000799021855603],
+          [-0.000000799021855603, 0.00000291989780156]
+        ],
+        "standardDeviation": [0.000953623226218, 0.00170877084525],
+        "confidenceHalfWidths": {
+          "0.5": [0.000953623226218, 0.00170877084525],
+          "0.95": [0.0121169319535, 0.0217119922069],
+          "0.99": [0.0607045468783, 0.108774783403]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 8,
+        "evaluations": 10
+      },
+      "trace": {
+        "linearEstimate": [-0.59619375, -11.7967666667],
+        "rank": 2,
+        "centroid": [13, -8],
+        "flattestDirection": [-0.373237644785, 0.92773577085],
+        "runStarts": [[-0.59619375, -11.7967666667], [0.560438046685, -14.6768448514]]
+      }
+    },
+    {
+      "name": "2d-inexact",
+      "description": "Three anchors, one distance 0.1 short.",
+      "problem": {
+        "positions": [[1, 1], [3, 1], [2, 2]],
+        "distances": [0.9, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [1.95000282341, 1.00113637749],
+        "residuals": [0.0500035030725, 0.049997791517, 0.000114120511],
+        "rms": 0.0408254107944,
+        "covariance": [
+          [0.00250008876603, -0.000125424770894],
+          [-0.000125424770894, 0.00501894914913]
+        ],
+        "standardDeviation": [0.0500008876525, 0.0708445421266],
+        "confidenceHalfWidths": {
+          "0.5": [0.0500008876525, 0.0708445421266],
+          "0.95": [0.635321515503, 0.900165256701],
+          "0.99": [3.18289356321, 4.50973268095]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 14,
+        "evaluations": 16
+      },
+      "trace": {
+        "linearEstimate": [1.9525, 0.9525],
+        "rank": 2,
+        "centroid": [2, 1.33333333333],
+        "flattestDirection": [0, 1],
+        "runStarts": [[1.9525, 0.9525], [1.95000282341, 1.66553028918]]
+      }
+    },
+    {
+      "name": "readme-example",
+      "description": "The README's usage example.",
+      "problem": {
+        "positions": [[5, -6], [13, -15], [21, -3], [12.4, -21.2]],
+        "distances": [8.06, 13.97, 23.32, 15.31],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [-0.369596438679, -12.2277435389],
+        "residuals": [0.1629772893, -0.316007367097, -0.0431681113738, 0.296536425832],
+        "rms": 0.232497091687,
+        "covariance": [[0.037734582583, -0.00647913673606], [-0.00647913673606, 0.0991720787344]],
+        "standardDeviation": [0.194253912658, 0.314915986788],
+        "confidenceHalfWidths": {
+          "0.5": [0.158607655517, 0.257127826492],
+          "0.95": [0.835807127553, 1.35497413018],
+          "0.99": [1.9279396243, 3.12549179034]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 14,
+        "evaluations": 16
+      },
+      "trace": {
+        "linearEstimate": [-0.506299284874, -12.3545118814],
+        "rank": 2,
+        "centroid": [12.85, -11.3],
+        "flattestDirection": [-0.949221284456, 0.314609207011],
+        "runStarts": [[-0.506299284874, -12.3545118814], [22.8985617315, -19.9397248338]]
+      }
+    },
+    {
+      "name": "2d-zero-distance",
+      "description": "Two anchors, one at distance zero.",
+      "problem": {
+        "positions": [[1, 1], [2, 1]],
+        "distances": [0, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [1, 1],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [1, 1],
+        "rank": 1,
+        "centroid": [1.5, 1],
+        "flattestDirection": [0, -1],
+        "runStarts": [[1, 1], [1, 1]]
+      }
+    },
+    {
+      "name": "2d-non-intersecting-circles",
+      "description": "Three circles too small to meet.",
+      "problem": {
+        "positions": [[1, 1], [3, 1], [2, 2]],
+        "distances": [0.5, 0.5, 0.5],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1.24641819389],
+        "residuals": [0.529913552818, 0.529913552818, 0.253581806114],
+        "rms": 0.456771452447,
+        "covariance": [[0.331963788256, 0], [0, 0.561619688541]],
+        "standardDeviation": [0.576162987579, 0.7494128959],
+        "confidenceHalfWidths": {
+          "0.5": [0.576162987579, 0.7494128959],
+          "0.95": [7.32084488159, 9.52219368724],
+          "0.99": [36.676658168, 47.7051827384]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 43,
+        "evaluations": 46
+      },
+      "trace": {
+        "linearEstimate": [2, 1],
+        "rank": 2,
+        "centroid": [2, 1.33333333333],
+        "flattestDirection": [0, 1],
+        "runStarts": [[2, 1], [2, 1.42024847278]]
+      }
+    },
+    {
+      "name": "2d-over-intersecting-circles",
+      "description": "Three circles too large to meet in one point.",
+      "problem": {
+        "positions": [[1, 1], [3, 1], [2, 2]],
+        "distances": [2, 2, 2],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, -0.424655030259],
+        "residuals": [-0.259413330155, -0.259413330155, 0.424655030259],
+        "rms": 0.323997143222,
+        "covariance": [[0.477051128204, 0], [0, 0.134590525346]],
+        "standardDeviation": [0.690688879456, 0.366865813815],
+        "confidenceHalfWidths": {
+          "0.5": [0.690688879456, 0.366865813815],
+          "0.95": [8.77603431136, 4.66147214104],
+          "0.99": [43.9670032236, 23.3534821515]
+        },
+        "ambiguous": true,
+        "alternativePoint": [2, 3.21525039788],
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 12
+      },
+      "trace": {
+        "linearEstimate": [2, 1],
+        "rank": 2,
+        "centroid": [2, 1.33333333333],
+        "flattestDirection": [0, 1],
+        "runStarts": [[2, 1], [2, 3.09132169693]]
+      }
+    },
+    {
+      "name": "2d-duplicate-anchor",
+      "description": "Two of three anchors at the same position.",
+      "problem": {
+        "positions": [[1, 1], [1, 1], [3, 1]],
+        "distances": [1, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, 1],
+        "rank": 1,
+        "centroid": [1.66666666667, 1],
+        "flattestDirection": [0, -1],
+        "runStarts": [[2, 1], [2, 1]]
+      }
+    },
+    {
+      "name": "2d-two-tangent-circles",
+      "description": "Two anchors whose circles touch in one point.",
+      "problem": {
+        "positions": [[1, 1], [3, 1]],
+        "distances": [1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, 1],
+        "rank": 1,
+        "centroid": [2, 1],
+        "flattestDirection": [0, -1],
+        "runStarts": [[2, 1], [2, 1]]
+      }
+    },
+    {
+      "name": "3d-tangent-spheres",
+      "description": "Three coplanar anchors; the solution lies in their plane.",
+      "problem": {
+        "positions": [[1, 1, 1], [3, 1, 1], [2, 2, 1]],
+        "distances": [1, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1, 1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, 1, 1],
+        "rank": 2,
+        "centroid": [2, 1.33333333333, 1],
+        "flattestDirection": [0, 0, -1],
+        "runStarts": [[2, 1, 1], [2, 1, 1]]
+      }
+    },
+    {
+      "name": "3d-inexact",
+      "description": "Four anchors in 3D with inconsistent distances.",
+      "problem": {
+        "positions": [[0, 0, 0], [8.84, 4.57, 12.59], [0, -8.84, 8.84], [10.72, -8.96, 8.84]],
+        "distances": [8.84, 8.84, 8.84, 8.84],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [5.34928600551, -1.86552582344, 7.15701099729],
+        "residuals": [0.28786140243, 0.276931847888, 0.109335326805, 0.215859132945],
+        "rms": 0.233508465771,
+        "covariance": [
+          [0.298683424467, -0.0292954973219, -0.197797059561],
+          [-0.0292954973219, 0.126784858272, 0.0231834829512],
+          [-0.197797059561, 0.0231834829512, 0.340855858461]
+        ],
+        "standardDeviation": [0.546519372453, 0.356068614556, 0.583828620796],
+        "confidenceHalfWidths": {
+          "0.5": [0.546519372453, 0.356068614556, 0.583828620796],
+          "0.95": [6.94418703868, 4.52428071668, 7.41824598667],
+          "0.99": [34.7896422328, 22.666167633, 37.1646273975]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 17,
+        "evaluations": 19
+      },
+      "trace": {
+        "linearEstimate": [5.43965708912, -1.78396670558, 7.05603329442],
+        "rank": 3,
+        "centroid": [4.89, -3.3075, 7.5675],
+        "flattestDirection": [-0.672165709656, 0.0570373342449, 0.738200515623],
+        "runStarts": [
+          [5.43965708912, -1.78396670558, 7.05603329442],
+          [4.63747174888, -1.80512406968, 7.93875520667]
+        ]
+      }
+    },
+    {
+      "name": "3d-exact",
+      "description": "Five anchors in 3D, exact distances: zero residuals.",
+      "problem": {
+        "positions": [[0, 0, 0], [10, 0, 0], [0, 10, 0], [0, 0, 10], [10, 10, 10]],
+        "distances": [
+          7.7781745930520225,
+          9.72111104761179,
+          8.514693182963201,
+          7.106335201775948,
+          9.82344135219425
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3.3, 4.4, 5.5],
+        "residuals": [8.881784197e-16, 0, 0, 8.881784197e-16, 0],
+        "rms": 5.61733354972e-16,
+        "covariance": [
+          [5.63781225171e-31, -1.15375020762e-31, -4.82717734662e-32],
+          [-1.15375020762e-31, 4.9873825814e-31, -1.59109343949e-32],
+          [-4.82717734662e-32, -1.59109343949e-32, 4.32363713589e-31]
+        ],
+        "standardDeviation": [7.50853664286e-16, 7.06214031396e-16, 6.57543697094e-16],
+        "confidenceHalfWidths": {
+          "0.5": [6.13069449666e-16, 5.76621342038e-16, 5.36882180488e-16],
+          "0.95": [3.23066256824e-15, 3.03859372994e-15, 2.8291821832e-15],
+          "0.99": [7.4521048849e-15, 7.00906352792e-15, 6.52601809144e-15]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 6,
+        "evaluations": 8
+      },
+      "trace": {
+        "linearEstimate": [3.3, 4.4, 5.5],
+        "rank": 3,
+        "centroid": [4, 4, 4],
+        "flattestDirection": [0, -0.707106781187, 0.707106781187],
+        "runStarts": [[3.3, 4.4, 5.5], [3.3, 5.5, 4.4]]
+      }
+    },
+    {
+      "name": "4d-exact",
+      "description": "Five anchors in 4D, exact distances.",
+      "problem": {
+        "positions": [[0, 0, 0, 0], [9, 0, 0, 0], [0, 9, 0, 0], [0, 0, 9, 0], [0, 0, 0, 9]],
+        "distances": [
+          5.477225575051661,
+          9.643650760992955,
+          8.660254037844387,
+          7.54983443527075,
+          6.244997998398398
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [1, 2, 3, 4],
+        "residuals": [0, 0, 0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+        "standardDeviation": [0, 0, 0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0, 0, 0], "0.95": [0, 0, 0, 0], "0.99": [0, 0, 0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 6,
+        "evaluations": 7
+      },
+      "trace": {
+        "linearEstimate": [1, 2, 3, 4],
+        "rank": 4,
+        "centroid": [1.8, 1.8, 1.8, 1.8],
+        "flattestDirection": [0.5, 0.5, 0.5, 0.5],
+        "runStarts": [[1, 2, 3, 4], [-0.4, 0.6, 1.6, 2.6]]
+      }
+    },
+    {
+      "name": "far-from-origin",
+      "description": "Coordinates about 5e6 from the origin, as with UTM: no loss of precision.",
+      "problem": {
+        "positions": [[5000000, 5000000], [5000100, 5000000], [5000000, 5000100]],
+        "distances": [50, 80.62257748298549, 67.08203932499369],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [5000030, 5000040],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 4,
+        "evaluations": 5
+      },
+      "trace": {
+        "linearEstimate": [5000030, 5000040],
+        "rank": 2,
+        "centroid": [5000033.33333, 5000033.33333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[5000030, 5000040], [5000026.66667, 5000036.66667]]
+      }
+    },
+    {
+      "name": "collinear-exact",
+      "description": "Collinear anchors: (3, 4) and its mirror image (3, -4) fit exactly.",
+      "problem": {
+        "positions": [[0, 0], [5, 0], [10, 0]],
+        "distances": [5, 4.47213595499958, 8.06225774829855],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [3, -4],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [3, 4],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 3
+      },
+      "trace": {
+        "linearEstimate": [3, -4],
+        "rank": 1,
+        "centroid": [5, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[3, -4], [3, 4]]
+      }
+    },
+    {
+      "name": "collinear-initial-guess-above",
+      "description": "Collinear anchors; the initial guess selects (3, 4).",
+      "problem": {
+        "positions": [[0, 0], [5, 0], [10, 0]],
+        "distances": [5, 4.47213595499958, 8.06225774829855],
+        "standardDeviations": null,
+        "initialGuess": [0, 1]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3, 4],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [3, -4],
+        "degenerateGeometry": true,
+        "iterations": 7,
+        "evaluations": 8
+      },
+      "trace": {
+        "linearEstimate": [3, -4],
+        "rank": 1,
+        "centroid": [5, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[0, 1], [3, -4]]
+      }
+    },
+    {
+      "name": "collinear-initial-guess-below",
+      "description": "Collinear anchors; the initial guess selects (3, -4).",
+      "problem": {
+        "positions": [[0, 0], [5, 0], [10, 0]],
+        "distances": [5, 4.47213595499958, 8.06225774829855],
+        "standardDeviations": null,
+        "initialGuess": [0, -1]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3, -4],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [3, 4],
+        "degenerateGeometry": true,
+        "iterations": 7,
+        "evaluations": 8
+      },
+      "trace": {
+        "linearEstimate": [3, -4],
+        "rank": 1,
+        "centroid": [5, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[0, -1], [3, 4]]
+      }
+    },
+    {
+      "name": "coplanar-3d-exact",
+      "description": "Coplanar anchors in 3D: z = 7 and z = -7 fit exactly.",
+      "problem": {
+        "positions": [[0, 0, 0], [10, 0, 0], [0, 10, 0], [10, 10, 0]],
+        "distances": [7.874007874011811, 11.045361017187261, 10.099504938362077, 12.727922061357855],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [2, 3, -7],
+        "residuals": [0, 0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0, 0], [0, 0, 0], [0, 0, 0]],
+        "standardDeviation": [0, 0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0, 0], "0.95": [0, 0, 0], "0.99": [0, 0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [2, 3, 7],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, 3, -7],
+        "rank": 2,
+        "centroid": [5, 5, 0],
+        "flattestDirection": [0, 0, -1],
+        "runStarts": [[2, 3, -7], [2, 3, 7]]
+      }
+    },
+    {
+      "name": "identical-anchors",
+      "description": "Three anchors at the same position: any point on the circle fits.",
+      "problem": {
+        "positions": [[1, 1], [1, 1], [1, 1]],
+        "distances": [1, 1, 1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [0, 1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [2, 1],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [0, 1],
+        "rank": 0,
+        "centroid": [1, 1],
+        "flattestDirection": [-1, 0],
+        "runStarts": [[0, 1], [2, 1]]
+      }
+    },
+    {
+      "name": "single-measurement-3d",
+      "description": "One anchor in 3D: any point on the sphere fits.",
+      "problem": {
+        "positions": [[2, 3, 4]],
+        "distances": [5],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [-3, 3, 4],
+        "residuals": [0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [7, 3, 4],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [-3, 3, 4],
+        "rank": 0,
+        "centroid": [2, 3, 4],
+        "flattestDirection": [-1, 0, 0],
+        "runStarts": [[-3, 3, 4], [7, 3, 4]]
+      }
+    },
+    {
+      "name": "fewer-anchors-than-dimensions",
+      "description": "Two anchors in 3D.",
+      "problem": {
+        "positions": [[0, 0, 0], [4, 0, 0]],
+        "distances": [3, 3],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [2, -2.2360679775, 0],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [2, 2.2360679775, 0],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, -2.2360679775, 0],
+        "rank": 1,
+        "centroid": [2, 0, 0],
+        "flattestDirection": [0, -1, 0],
+        "runStarts": [[2, -2.2360679775, 0], [2, 2.2360679775, 0]]
+      }
+    },
+    {
+      "name": "tangent-no-covariance",
+      "description": "Known noise, but the solution lies in the anchors' plane, so z is unconstrained: no covariance.",
+      "problem": {
+        "positions": [[1, 1, 1], [3, 1, 1], [2, 2, 1]],
+        "distances": [1, 1, 1],
+        "standardDeviations": [0.1, 0.1, 0.1],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [2, 1, 1],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [2, 1, 1],
+        "rank": 2,
+        "centroid": [2, 1.33333333333, 1],
+        "flattestDirection": [0, 0, -1],
+        "runStarts": [[2, 1, 1], [2, 1, 1]]
+      }
+    },
+    {
+      "name": "well-posed-2d",
+      "description": "Three anchors in general position.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3.84467510755, 3.09901549231],
+        "residuals": [-0.0618400487434, -0.108561721008, -0.100309255545],
+        "rms": 0.0925054694684,
+        "covariance": [[0.0164917411716, 0.00410372116755], [0.00410372116755, 0.0199086379503]],
+        "standardDeviation": [0.128420174317, 0.141097972878],
+        "confidenceHalfWidths": {
+          "0.5": [0.128420174317, 0.141097972878],
+          "0.95": [1.63173302713, 1.79281973125],
+          "0.99": [8.1748097966, 8.9818371381]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [3.8, 3.05],
+        "rank": 2,
+        "centroid": [3.33333333333, 3.33333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[3.8, 3.05], [3.56765117436, 2.82199155911]]
+      }
+    },
+    {
+      "name": "known-noise",
+      "description": "Standard deviations given: normal quantiles for the intervals.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [67.3, 92, 49.6, 80.1],
+        "standardDeviations": [1, 1, 1, 1],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30.2661823808, 60.3240378006],
+        "residuals": [0.190972229423, 0.205178034157, 0.302141961637, 0.130837563852],
+        "rms": 0.216203984242,
+        "covariance": [[0.530166982417, 0.0368880680926], [0.0368880680926, 0.477938099688]],
+        "standardDeviation": [0.728125663891, 0.691330673186],
+        "confidenceHalfWidths": {
+          "0.5": [0.491113297149, 0.46629545306],
+          "0.95": [1.42710007745, 1.35498322085],
+          "0.99": [1.87552742172, 1.78074980644]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 8,
+        "evaluations": 10
+      },
+      "trace": {
+        "linearEstimate": [30.2736, 60.2928],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [0, 1],
+        "runStarts": [[30.2736, 60.2928], [30.2661823808, 39.6759621994]]
+      }
+    },
+    {
+      "name": "known-noise-varied",
+      "description": "Different standard deviation per measurement.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [67.3, 92, 49.6, 80.1],
+        "standardDeviations": [0.5, 1, 2, 4],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30.246415956, 60.1310718372],
+        "residuals": [0.00966853632191, 0.0940187378005, 0.443751967976, 0.243599121779],
+        "rms": 0.257482691101,
+        "covariance": [[0.802112621847, -0.215245038047], [-0.215245038047, 0.321426322132]],
+        "standardDeviation": [0.895607403859, 0.566944725818],
+        "confidenceHalfWidths": {
+          "0.5": [0.604078014103, 0.382398406492],
+          "0.95": [1.75535825585, 1.11119124383],
+          "0.99": [2.30693179534, 1.46035283825]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 12,
+        "evaluations": 14
+      },
+      "trace": {
+        "linearEstimate": [30.3202323529, 60.32451],
+        "rank": 2,
+        "centroid": [20, 5.88235294118],
+        "flattestDirection": [0, 1],
+        "runStarts": [[30.3202323529, 60.32451], [30.246415956, -48.3663659548]]
+      }
+    },
+    {
+      "name": "estimated-noise",
+      "description": "Noise estimated from 2 degrees of freedom: Student-t quantiles.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [67.3, 92, 49.6, 80.1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30.2661823808, 60.3240378006],
+        "residuals": [0.190972229423, 0.205178034157, 0.302141961637, 0.130837563852],
+        "rms": 0.216203984242,
+        "covariance": [[0.0495644234766, 0.00344860372074], [0.00344860372074, 0.0446816326821]],
+        "standardDeviation": [0.222630688533, 0.211380303439],
+        "confidenceHalfWidths": {
+          "0.5": [0.181777195997, 0.172591295034],
+          "0.95": [0.95790253973, 0.909496039598],
+          "0.99": [2.20957467541, 2.09791636741]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 8,
+        "evaluations": 10
+      },
+      "trace": {
+        "linearEstimate": [30.2736, 60.2928],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [0, 1],
+        "runStarts": [[30.2736, 60.2928], [30.2661823808, 39.6759621994]]
+      }
+    },
+    {
+      "name": "two-anchors-estimated-noise",
+      "description": "No spare measurement to estimate the noise from: no covariance.",
+      "problem": {
+        "positions": [[0, 0], [10, 0]],
+        "distances": [7.0710678118654755, 7.0710678118654755],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [5, -5],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [5, 5],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 3
+      },
+      "trace": {
+        "linearEstimate": [5, -5],
+        "rank": 1,
+        "centroid": [5, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[5, -5], [5, 5]]
+      }
+    },
+    {
+      "name": "two-anchors-known-noise",
+      "description": "The same with standard deviations: a covariance.",
+      "problem": {
+        "positions": [[0, 0], [10, 0]],
+        "distances": [7.0710678118654755, 7.0710678118654755],
+        "standardDeviations": [1, 1],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [5, -5],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": [[1, 0], [0, 1]],
+        "standardDeviation": [1, 1],
+        "confidenceHalfWidths": {
+          "0.5": [0.674489750196, 0.674489750196],
+          "0.95": [1.95996398454, 1.95996398454],
+          "0.99": [2.57582930355, 2.57582930355]
+        },
+        "ambiguous": true,
+        "alternativePoint": [5, 5],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 3
+      },
+      "trace": {
+        "linearEstimate": [5, -5],
+        "rank": 1,
+        "centroid": [5, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[5, -5], [5, 5]]
+      }
+    },
+    {
+      "name": "unreliable-measurement-unweighted",
+      "description": "One distance 5 too long, all trusted equally.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10], [10, 10]],
+        "distances": [7.211102550927978, 8.48528137423857, 5.656854249492381, 12.21110255092798],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [1.4186428342, 4.83178861841],
+        "residuals": [-2.17535744776, 1.36285916395, -0.297474026388, -2.1936128608],
+        "rms": 1.69484463195,
+        "covariance": [[3.49841250878, -0.0437478987664], [-0.0437478987664, 2.43749164091]],
+        "standardDeviation": [1.87040437039, 1.56124682254],
+        "confidenceHalfWidths": {
+          "0.5": [1.52717877338, 1.27475269259],
+          "0.95": [8.04770046991, 6.71750290276],
+          "0.99": [18.5634700985, 15.4951299118]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 21,
+        "evaluations": 23
+      },
+      "trace": {
+        "linearEstimate": [1.57222436227, 3.57222436227],
+        "rank": 2,
+        "centroid": [5, 5],
+        "flattestDirection": [0, 1],
+        "runStarts": [[1.57222436227, 3.57222436227], [1.4186428342, 5.16821138159]]
+      }
+    },
+    {
+      "name": "unreliable-measurement-weighted",
+      "description": "The same, with a large standard deviation for the bad distance.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10], [10, 10]],
+        "distances": [7.211102550927978, 8.48528137423857, 5.656854249492381, 12.21110255092798],
+        "standardDeviations": [0.1, 0.1, 0.1, 100],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3.9999955624, 5.99999694915],
+        "residuals": [
+          -0.00000499999613801,
+          0.000000980580786347,
+          -0.000000980576657206,
+          -4.99999461539
+        ],
+        "rms": 2.4999973077,
+        "covariance": [[0.00879999660228, 0.00279999562467], [0.00279999562467, 0.00679999450188]],
+        "standardDeviation": [0.0938082970865, 0.0824620791751],
+        "confidenceHalfWidths": {
+          "0.5": [0.0632727348682, 0.0556198271835],
+          "0.95": [0.183860883741, 0.161622705274],
+          "0.99": [0.241634160552, 0.212408239971]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 7,
+        "evaluations": 9
+      },
+      "trace": {
+        "linearEstimate": [3.99999028893, 5.99999028893],
+        "rank": 2,
+        "centroid": [3.33333555555, 3.33333555555],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[3.99999028893, 5.99999028893], [0.666674161959, 2.66667554871]]
+      }
+    },
+    {
+      "name": "collinear-mirror-alternative",
+      "description": "Collinear anchors: ambiguous, the mirror image is the alternative.",
+      "problem": {
+        "positions": [[0, 0], [50, 0], [100, 0]],
+        "distances": [50, 44.721359549995796, 80.62257748298549],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [30, -40],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [30, 40],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 3
+      },
+      "trace": {
+        "linearEstimate": [30, -40],
+        "rank": 1,
+        "centroid": [50, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[30, -40], [30, 40]]
+      }
+    },
+    {
+      "name": "initial-guess-wins-tie",
+      "description": "On a tie, the solution reached from the initial guess is kept.",
+      "problem": {
+        "positions": [[0, 0], [50, 0], [100, 0]],
+        "distances": [50, 44.721359549995796, 80.62257748298549],
+        "standardDeviations": null,
+        "initialGuess": [50, -1]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30, -40],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": true,
+        "alternativePoint": [30, 40],
+        "degenerateGeometry": true,
+        "iterations": 7,
+        "evaluations": 7
+      },
+      "trace": {
+        "linearEstimate": [30, -40],
+        "rank": 1,
+        "centroid": [50, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[50, -1], [30, 40]]
+      }
+    },
+    {
+      "name": "mirror-check-disabled",
+      "description": "Collinear anchors without the mirror check: not ambiguous.",
+      "problem": {
+        "positions": [[0, 0], [50, 0], [100, 0]],
+        "distances": [50, 44.721359549995796, 80.62257748298549],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": false,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [30, -40],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": true,
+        "iterations": 1,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [30, -40],
+        "rank": 1,
+        "centroid": [50, 0],
+        "flattestDirection": [0, -1],
+        "runStarts": [[30, -40]]
+      }
+    },
+    {
+      "name": "underdetermined-3d-collinear",
+      "description": "Collinear anchors in 3D: a circle of solutions.",
+      "problem": {
+        "positions": [[0, 0, 0], [10, 0, 0], [20, 0, 0]],
+        "distances": [7.0710678118654755, 9.486832980505138, 18.16590212458495],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [3, -6.40312423743, 0],
+        "residuals": [0, 0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [3, 6.40312423743, 0],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [3, -6.40312423743, 0],
+        "rank": 1,
+        "centroid": [10, 0, 0],
+        "flattestDirection": [0, -1, 0],
+        "runStarts": [[3, -6.40312423743, 0], [3, 6.40312423743, 0]]
+      }
+    },
+    {
+      "name": "underdetermined-3d-two-anchors",
+      "description": "Two anchors in 3D: a circle of solutions.",
+      "problem": {
+        "positions": [[0, 0, 0], [10, 0, 0]],
+        "distances": [7.0710678118654755, 9.486832980505138],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [3, -6.40312423743, 0],
+        "residuals": [0, 0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [3, 6.40312423743, 0],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [3, -6.40312423743, 0],
+        "rank": 1,
+        "centroid": [5, 0, 0],
+        "flattestDirection": [0, -1, 0],
+        "runStarts": [[3, -6.40312423743, 0], [3, 6.40312423743, 0]]
+      }
+    },
+    {
+      "name": "underdetermined-3d-one-anchor",
+      "description": "One anchor in 3D: a sphere of solutions.",
+      "problem": {
+        "positions": [[2, 3, 4]],
+        "distances": [3.7416573867739413],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [-1.74165738677, 3, 4],
+        "residuals": [0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [5.74165738677, 3, 4],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 3
+      },
+      "trace": {
+        "linearEstimate": [-1.74165738677, 3, 4],
+        "rank": 0,
+        "centroid": [2, 3, 4],
+        "flattestDirection": [-1, 0, 0],
+        "runStarts": [[-1.74165738677, 3, 4], [5.74165738677, 3, 4]]
+      }
+    },
+    {
+      "name": "underdetermined-2d-one-anchor",
+      "description": "One anchor in 2D: a circle of solutions.",
+      "problem": {
+        "positions": [[1, 1]],
+        "distances": [4],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": false,
+      "expected": {
+        "point": [-3, 1],
+        "residuals": [0],
+        "rms": 0,
+        "covariance": null,
+        "standardDeviation": null,
+        "confidenceHalfWidths": null,
+        "ambiguous": true,
+        "alternativePoint": [5, 1],
+        "degenerateGeometry": true,
+        "iterations": 2,
+        "evaluations": 2
+      },
+      "trace": {
+        "linearEstimate": [-3, 1],
+        "rank": 0,
+        "centroid": [1, 1],
+        "flattestDirection": [-1, 0],
+        "runStarts": [[-3, 1], [5, 1]]
+      }
+    },
+    {
+      "name": "same-minimum-not-ambiguous",
+      "description": "Inconsistent distances with a shallow minimum: both runs stop slightly apart in the same minimum.",
+      "problem": {
+        "positions": [[39, 28], [13, 39], [16, 40]],
+        "distances": [8, 11, 8],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [26.013781259, 34.2229476689],
+        "residuals": [6.40024148687, 2.86285438248, 3.56071575372],
+        "rms": 4.54010730359,
+        "covariance": [[781.215407949, 1612.56817742], [1612.56817742, 3440.00688905]],
+        "standardDeviation": [27.9502309105, 58.6515719231],
+        "confidenceHalfWidths": {
+          "0.5": [27.9502309105, 58.6515719231],
+          "0.95": [355.141356372, 745.238880954],
+          "0.99": [1779.22061451, 3733.56793271]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 19,
+        "evaluations": 37
+      },
+      "trace": {
+        "linearEstimate": [26.4830508475, 32.0508474576],
+        "rank": 2,
+        "centroid": [22.6666666667, 35.6666666667],
+        "flattestDirection": [-0.420275492397, -0.907396556358],
+        "runStarts": [[26.4830508475, 32.0508474576], [25.9325129346, 34.0474851473]]
+      }
+    },
+    {
+      "name": "nearly-collinear-noisy",
+      "description": "Nearly collinear anchors and noise: ambiguous.",
+      "problem": {
+        "positions": [[0, 0], [50, 0.01], [100, 0], [25, -0.01]],
+        "distances": [50.10229014341714, 44.89814212576475, 80.90318890710438, 40.44157688706729],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [29.8415386455, 40.175921836],
+        "residuals": [-0.0560902466638, 0.0425392343812, -0.0557127869682, 0.0349448294175],
+        "rms": 0.04816834533,
+        "covariance": [[0.00355985315249, 0.000312231698137], [0.000312231698137, 0.00176153381114]],
+        "standardDeviation": [0.0596645049631, 0.0419706303401],
+        "confidenceHalfWidths": {
+          "0.5": [0.0487158643051, 0.0342688761721],
+          "0.95": [0.256715645146, 0.1805850472],
+          "0.99": [0.592160856422, 0.416551925171]
+        },
+        "ambiguous": true,
+        "alternativePoint": [29.8497493398, -40.1780338908],
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [29.8121858623, 101.717041365],
+        "rank": 2,
+        "centroid": [43.75, 0],
+        "flattestDirection": [0.0000457142872428, -0.999999998955],
+        "runStarts": [[29.8121858623, 101.717041365], [29.8452119309, -40.1771932989]]
+      }
+    },
+    {
+      "name": "nearly-collinear-exact",
+      "description": "Nearly collinear anchors, exact distances: not ambiguous.",
+      "problem": {
+        "positions": [[0, 0], [50, 0.01], [100, 0], [25, -0.01]],
+        "distances": [50, 44.712415501737325, 80.62257748298549, 40.321211539337455],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30, 40],
+        "residuals": [7.1054273576e-15, 0, 0, 0],
+        "rms": 3.5527136788e-15,
+        "covariance": [[1.92717115629e-29, 1.6436727243e-30], [1.6436727243e-30, 9.59223391767e-30]],
+        "standardDeviation": [4.38995575864e-15, 3.09713317726e-15],
+        "confidenceHalfWidths": {
+          "0.5": [3.58438386736e-15, 2.52879864991e-15],
+          "0.95": [1.88884551282e-14, 1.33258885194e-14],
+          "0.99": [4.35696225637e-14, 3.07385611568e-14]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 4,
+        "evaluations": 6
+      },
+      "trace": {
+        "linearEstimate": [30, 40],
+        "rank": 2,
+        "centroid": [43.75, 0],
+        "flattestDirection": [0.0000457142872428, -0.999999998955],
+        "runStarts": [[30, 40], [30.0036572004, -40.0012569757]]
+      }
+    },
+    {
+      "name": "well-spread-noisy",
+      "description": "Well spread anchors and noise: not ambiguous.",
+      "problem": {
+        "positions": [[0, 0], [100, 0], [0, 100], [100, 100]],
+        "distances": [50.470127339939125, 79.78286252061264, 65.3050251752511, 86.08340687272235],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [32.3718167192, 42.4691558106],
+        "residuals": [2.92990742564, 0.0745126498642, 0.708098905144, 2.70493249122],
+        "rms": 2.02533784215,
+        "covariance": [[4.31624105313, -0.20175127029], [-0.20175127029, 3.92597805859]],
+        "standardDeviation": [2.07755651021, 1.98140809996],
+        "confidenceHalfWidths": {
+          "0.5": [1.69631778727, 1.61781293904],
+          "0.95": [8.93900418977, 8.52531096994],
+          "0.99": [20.619422605, 19.6651647092]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [32.5908049401, 43.0935991343],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [0, 1],
+        "runStarts": [[32.5908049401, 43.0935991343], [32.3718167192, 57.5308441894]]
+      }
+    },
+    {
+      "name": "local-minimum-with-mirror-check",
+      "description": "A minimal 3D problem whose first run stops in a local minimum; the mirror check finds the better solution.",
+      "problem": {
+        "positions": [
+          [99.69767625467409, 41.53797711188917, 69.86120988461575],
+          [13.063988428786766, 44.9889464393899, 15.675315243827349],
+          [37.82788717158255, 34.40066077470226, 53.05594142259914],
+          [83.95249609815487, 48.01757916423862, 51.08335870837283]
+        ],
+        "distances": [108.04828559143104, 31.457626460576222, 46.48552204442494, 77.27324327749602],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [5.38300500321, 65.5686493818, 37.1121278274],
+        "residuals": [-5.358301666, -0.764653106353, 1.24621880681, 4.43599909465],
+        "rms": 3.55412578558,
+        "covariance": [
+          [85.0848247221, 101.154840663, -78.5971015353],
+          [101.154840663, 173.4202497, -103.546883471],
+          [-78.5971015353, -103.546883471, 143.7101728]
+        ],
+        "standardDeviation": [9.22414357662, 13.1689122444, 11.9879177842],
+        "confidenceHalfWidths": {
+          "0.5": [9.22414357662, 13.1689122444, 11.9879177842],
+          "0.95": [117.2038568, 167.32689513, 152.320937726],
+          "0.99": [587.178920106, 838.290038136, 763.111779468]
+        },
+        "ambiguous": true,
+        "alternativePoint": [18.2812706186, 15.0239188, 14.0866384358],
+        "degenerateGeometry": false,
+        "iterations": 17,
+        "evaluations": 24
+      },
+      "trace": {
+        "linearEstimate": [-118.552990882, 538.584738218, 255.408027241],
+        "rank": 3,
+        "centroid": [58.6355119883, 42.2362908726, 47.4189563149],
+        "flattestDirection": [0.232162966692, -0.876888924734, -0.420911119567],
+        "runStarts": [
+          [-118.552990882, 538.584738218, 255.408027241],
+          [5.03711140217, 65.0476443744, 38.0982797538]
+        ]
+      }
+    },
+    {
+      "name": "local-minimum-without-mirror-check",
+      "description": "The same without the mirror check: the local minimum.",
+      "problem": {
+        "positions": [
+          [99.69767625467409, 41.53797711188917, 69.86120988461575],
+          [13.063988428786766, 44.9889464393899, 15.675315243827349],
+          [37.82788717158255, 34.40066077470226, 53.05594142259914],
+          [83.95249609815487, 48.01757916423862, 51.08335870837283]
+        ],
+        "distances": [108.04828559143104, 31.457626460576222, 46.48552204442494, 77.27324327749602],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": false,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [18.2812706186, 15.0239188, 14.0866384358],
+        "residuals": [-5.86008071844, -1.00033162205, 1.22333377401, 5.0070629394],
+        "rms": 3.9340956452,
+        "covariance": [
+          [165.572466663, 26.5091541793, -174.394601507],
+          [26.5091541793, 70.3706076492, -67.7664255176],
+          [-174.394601507, -67.7664255176, 260.609335791]
+        ],
+        "standardDeviation": [12.8674965189, 8.38871907082, 16.1433991399],
+        "confidenceHalfWidths": {
+          "0.5": [12.8674965189, 8.38871907082, 16.1433991399],
+          "0.95": [163.497045211, 106.588781988, 205.12133461],
+          "0.99": [819.102895315, 533.99851858, 1027.63618054]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 13,
+        "evaluations": 19
+      },
+      "trace": {
+        "linearEstimate": [-118.552990882, 538.584738218, 255.408027241],
+        "rank": 3,
+        "centroid": [58.6355119883, 42.2362908726, 47.4189563149],
+        "flattestDirection": [0.232162966692, -0.876888924734, -0.420911119567],
+        "runStarts": [[-118.552990882, 538.584738218, 255.408027241]]
+      }
+    },
+    {
+      "name": "outlier-least-squares",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long: least squares is pulled away.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.20673343187232,
+          88.11419132379703,
+          73.7558401123259,
+          76.61592963641742,
+          81.37534415130771,
+          55.16475023696512,
+          85.60936113632161,
+          62.11999585177981
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [38.2966954378, 56.0754891865],
+        "residuals": [
+          -2.30167199348,
+          -4.73698651696,
+          -15.4806349933,
+          -0.875184696124,
+          -4.40491221388,
+          3.44767393929,
+          -3.68048011598,
+          2.86700608267
+        ],
+        "rms": 6.33648274126,
+        "covariance": [[13.3816716312, -0.00375986695175], [-0.00375986695175, 13.3856734331]],
+        "standardDeviation": [3.6580967225, 3.65864366031],
+        "confidenceHalfWidths": {
+          "0.5": [2.62489728679, 2.6252897465],
+          "0.95": [8.95104022292, 8.95237853153],
+          "0.99": [13.5621302937, 13.5641580263]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 11,
+        "evaluations": 13
+      },
+      "trace": {
+        "linearEstimate": [38.3013380297, 56.6306128266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.3013380297, 56.6306128266], [61.7033045622, 56.0754891865]]
+      }
+    },
+    {
+      "name": "outlier-huber",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long, Huber loss.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.20673343187232,
+          88.11419132379703,
+          73.7558401123259,
+          76.61592963641742,
+          81.37534415130771,
+          55.16475023696512,
+          85.60936113632161,
+          62.11999585177981
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [34.9834781062, 59.7368993112],
+        "residuals": [
+          -0.979998136015,
+          0.178760028354,
+          -20.4176641266,
+          -0.141977232739,
+          -0.23676490848,
+          0.674215305529,
+          -0.0370747165534,
+          -0.0141407782196
+        ],
+        "rms": 7.23192329026,
+        "covariance": [[0.748315673392, -0.0421294754656], [-0.0421294754656, 0.762553858352]],
+        "standardDeviation": [0.865052410778, 0.873243298487],
+        "confidenceHalfWidths": {
+          "0.5": [0.639871697503, 0.645930425457],
+          "0.95": [2.38839860693, 2.4110135428],
+          "0.99": [3.94448155021, 3.98183050739]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 80,
+        "evaluations": 110
+      },
+      "trace": {
+        "linearEstimate": [38.3013380297, 56.6306128266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.3013380297, 56.6306128266], [65.0165218938, 59.7368993112]]
+      }
+    },
+    {
+      "name": "outlier-cauchy",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long, Cauchy loss.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.20673343187232,
+          88.11419132379703,
+          73.7558401123259,
+          76.61592963641742,
+          81.37534415130771,
+          55.16475023696512,
+          85.60936113632161,
+          62.11999585177981
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [34.8751828742, 59.8476489487],
+        "residuals": [
+          -0.938995882609,
+          0.333436628326,
+          -20.5722930752,
+          -0.108066637777,
+          -0.107840586087,
+          0.58703794325,
+          0.0831745976654,
+          -0.0952795679535
+        ],
+        "rms": 7.28522523133,
+        "covariance": [[0.117342614006, -0.0100487642891], [-0.0100487642891, 0.121039423538]],
+        "standardDeviation": [0.342553082026, 0.347907205355],
+        "confidenceHalfWidths": {
+          "0.5": [0.25480369965, 0.258786295353],
+          "0.95": [0.96784986837, 0.982977414525],
+          "0.99": [1.62566069378, 1.65106985896]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 94,
+        "evaluations": 130
+      },
+      "trace": {
+        "linearEstimate": [38.3013380297, 56.6306128266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.3013380297, 56.6306128266], [65.1248171258, 59.8476489487]]
+      }
+    },
+    {
+      "name": "outlier-huber-k2",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long, Huber loss with k = 2.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.20673343187232,
+          88.11419132379703,
+          73.7558401123259,
+          76.61592963641742,
+          81.37534415130771,
+          55.16475023696512,
+          85.60936113632161,
+          62.11999585177981
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 2 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [34.9978223418, 59.7327212387],
+        "residuals": [
+          -0.976353140749,
+          0.165370789372,
+          -20.4051015279,
+          -0.151971857967,
+          -0.243524434116,
+          0.68761162045,
+          -0.0518011585696,
+          -0.0135531604183
+        ],
+        "rms": 7.22761075409,
+        "covariance": [[0.890456935408, -0.0835174006867], [-0.0835174006867, 0.949406493028]],
+        "standardDeviation": [0.943640257412, 0.974374924261],
+        "confidenceHalfWidths": {
+          "0.5": [0.691145039676, 0.71365585603],
+          "0.95": [2.50296931831, 2.58449183447],
+          "0.99": [4.01519265153, 4.14596876829]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 123,
+        "evaluations": 169
+      },
+      "trace": {
+        "linearEstimate": [38.3013380297, 56.6306128266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.3013380297, 56.6306128266], [65.0021776582, 59.7327212387]]
+      }
+    },
+    {
+      "name": "outlier-cauchy-k1",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long, Cauchy loss with k = 1.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.20673343187232,
+          88.11419132379703,
+          73.7558401123259,
+          76.61592963641742,
+          81.37534415130771,
+          55.16475023696512,
+          85.60936113632161,
+          62.11999585177981
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 1 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [34.8829350788, 59.78344525],
+        "residuals": [
+          -0.990554068443,
+          0.284295483981,
+          -20.5187249043,
+          -0.080947961957,
+          -0.172365217117,
+          0.583365101816,
+          0.0681186454411,
+          -0.0349000735357
+        ],
+        "rms": 7.26689865357,
+        "covariance": [[0.0639184009591, -0.00547195046175], [-0.00547195046175, 0.0634574647469]],
+        "standardDeviation": [0.25282088711, 0.251907651227],
+        "confidenceHalfWidths": {
+          "0.5": [0.196899152301, 0.196187916085],
+          "0.95": [0.871736293517, 0.868587420525],
+          "0.99": [1.69984186859, 1.69370172484]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 70,
+        "evaluations": 94
+      },
+      "trace": {
+        "linearEstimate": [38.3013380297, 56.6306128266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.3013380297, 56.6306128266], [65.1170649212, 59.78344525]]
+      }
+    },
+    {
+      "name": "outlier-huber-known-noise",
+      "description": "Eight anchors, noise 0.5, the third distance 20 too long, Huber loss with standard deviations.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          70.0740029788908,
+          88.90413838620279,
+          73.62324871612586,
+          76.42353241378615,
+          81.31159136480075,
+          56.44370220805257,
+          86.0547417026032,
+          61.900312731991455
+        ],
+        "standardDeviations": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [35.1051130394, 60.069638949],
+        "residuals": [
+          -0.49864466162,
+          -0.475026227955,
+          -20.4555640273,
+          -0.227862672724,
+          0.131669492054,
+          -0.426105761495,
+          -0.564745442126,
+          -0.146723093267
+        ],
+        "rms": 7.241336941,
+        "covariance": [[0.0712001075546, -0.00991926488909], [-0.00991926488909, 0.0737492659494]],
+        "standardDeviation": [0.266833482821, 0.27156816078],
+        "confidenceHalfWidths": {
+          "0.5": [0.179976449172, 0.183169940926],
+          "0.95": [0.522984016199, 0.532263814476],
+          "0.99": [0.687317504219, 0.699513226448]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 46,
+        "evaluations": 60
+      },
+      "trace": {
+        "linearEstimate": [38.2309452594, 56.8753400266],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[38.2309452594, 56.8753400266], [64.8948869606, 60.069638949]]
+      }
+    },
+    {
+      "name": "exact-cauchy",
+      "description": "Exact distances with the Cauchy loss stay exact.",
+      "problem": {
+        "positions": [
+          [0, 0],
+          [100, 0],
+          [0, 100],
+          [100, 100],
+          [50, -20],
+          [-20, 50],
+          [120, 50],
+          [50, 120]
+        ],
+        "distances": [
+          69.46221994724903,
+          88.45903006477066,
+          53.150729063673246,
+          76.32168761236873,
+          81.39410298049853,
+          55.90169943749474,
+          85.58621384311844,
+          61.84658438426491
+        ],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [35, 60],
+        "residuals": [0, 0, 0, 0, 0, 0, 0, 0],
+        "rms": 0,
+        "covariance": [[0, 0], [0, 0]],
+        "standardDeviation": [0, 0],
+        "confidenceHalfWidths": { "0.5": [0, 0], "0.95": [0, 0], "0.99": [0, 0] },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 7,
+        "evaluations": 9
+      },
+      "trace": {
+        "linearEstimate": [35, 60],
+        "rank": 2,
+        "centroid": [50, 50],
+        "flattestDirection": [1, 0],
+        "runStarts": [[35, 60], [65, 60]]
+      }
+    },
+    {
+      "name": "max-evaluations-1",
+      "description": "One evaluation is not enough: the solver fails.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": [1000, 1000]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "expected": { "error": "TrilaterationException" },
+      "trace": {
+        "linearEstimate": [3.8, 3.05],
+        "rank": 2,
+        "centroid": [3.33333333333, 3.33333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[1000, 1000]]
+      }
+    },
+    {
+      "name": "max-evaluations-just-enough",
+      "description": "The evaluation limit equals what the run needs.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": [300, -200]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": false,
+        "maxEvaluations": 10,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [3.84467512335, 3.09901551646],
+        "residuals": [-0.0618400212921, -0.108561724256, -0.100309268953],
+        "rms": 0.0925054694684,
+        "covariance": [[0.016491741215, 0.00410372121733], [0.00410372121733, 0.0199086379397]],
+        "standardDeviation": [0.128420174486, 0.14109797284],
+        "confidenceHalfWidths": {
+          "0.5": [0.128420174486, 0.14109797284],
+          "0.95": [1.63173302928, 1.79281973077],
+          "0.99": [8.17480980735, 8.98183713571]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 10
+      },
+      "trace": {
+        "linearEstimate": [3.8, 3.05],
+        "rank": 2,
+        "centroid": [3.33333333333, 3.33333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[300, -200]]
+      }
+    },
+    {
+      "name": "max-evaluations-one-short",
+      "description": "One evaluation fewer than the run needs: the solver fails.",
+      "problem": {
+        "positions": [[0, 0], [10, 0], [0, 10]],
+        "distances": [5, 7, 8],
+        "standardDeviations": null,
+        "initialGuess": [300, -200]
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": false,
+        "maxEvaluations": 9,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "expected": { "error": "TrilaterationException" },
+      "trace": {
+        "linearEstimate": [3.8, 3.05],
+        "rank": 2,
+        "centroid": [3.33333333333, 3.33333333333],
+        "flattestDirection": [0.707106781187, 0.707106781187],
+        "runStarts": [[300, -200]]
+      }
+    },
+    {
+      "name": "loose-tolerances",
+      "description": "The README example with tolerances of 1e-6 and at most 100 evaluations.",
+      "problem": {
+        "positions": [[5, -6], [13, -15], [21, -3], [12.4, -21.2]],
+        "distances": [8.06, 13.97, 23.32, 15.31],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 100,
+        "costRelativeTolerance": 0.000001,
+        "parameterRelativeTolerance": 0.000001
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [-0.369596545304, -12.2277441797],
+        "residuals": [0.162977844293, -0.316007392813, -0.043167759423, 0.296536144637],
+        "rms": 0.232497091688,
+        "covariance": [[0.0377345829279, -0.00647913904696], [-0.00647913904696, 0.0991720792074]],
+        "standardDeviation": [0.194253913546, 0.314915987539],
+        "confidenceHalfWidths": {
+          "0.5": [0.158607656242, 0.257127827105],
+          "0.95": [0.835807131373, 1.35497413341],
+          "0.99": [1.92793963312, 3.1254917978]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 8,
+        "evaluations": 10
+      },
+      "trace": {
+        "linearEstimate": [-0.506299284874, -12.3545118814],
+        "rank": 2,
+        "centroid": [12.85, -11.3],
+        "flattestDirection": [-0.949221284456, 0.314609207011],
+        "runStarts": [[-0.506299284874, -12.3545118814], [22.8985614342, -19.9397254115]]
+      }
+    },
+    {
+      "name": "figure-solution",
+      "description": "The README's lead figure.",
+      "problem": {
+        "positions": [[12, 72], [48, 96], [86, 70], [74, 18], [22, 12]],
+        "distances": [48.9, 42.6, 36.8, 37.7, 54.1],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [55.98665034, 52.5394319289],
+        "residuals": [-0.800736827029, 1.58831927912, -2.07720352308, 1.25450068922, -1.19879072786],
+        "rms": 1.44841867313,
+        "covariance": [[1.55931691025, 0.017412691486], [0.017412691486, 1.26828809979]],
+        "standardDeviation": [1.24872611498, 1.12618297794],
+        "confidenceHalfWidths": {
+          "0.5": [0.95514102563, 0.861408720203],
+          "0.95": [3.97400381041, 3.58401685673],
+          "0.99": [7.29369599033, 6.5779326403]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [56.347400041, 52.8917718528],
+        "rank": 2,
+        "centroid": [48.4, 53.6],
+        "flattestDirection": [-0.99612160269, 0.0879872300614],
+        "runStarts": [[56.347400041, 52.8917718528], [40.7449085436, 53.8857320577]]
+      }
+    },
+    {
+      "name": "figure-ambiguous",
+      "description": "The README's ambiguous figure.",
+      "problem": {
+        "positions": [[0, 0], [50, 0.5], [100, 0], [25, -0.5]],
+        "distances": [50.8, 42.9, 81.7, 41.4],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [30.2139124322, 40.2186673667],
+        "residuals": [-0.496702799771, 1.47411180662, -1.15411728231, -0.348876325117],
+        "rms": 0.984050390132,
+        "covariance": [[1.48138728612, 0.124962308566], [0.124962308566, 0.734920746093]],
+        "standardDeviation": [1.21712254359, 0.857275186911],
+        "confidenceHalfWidths": {
+          "0.5": [0.993776395413, 0.699962259027],
+          "0.95": [5.23685563456, 3.68855742306],
+          "0.99": [12.0797504015, 8.50832181016]
+        },
+        "ambiguous": true,
+        "alternativePoint": [30.6126566383, -40.3101850369],
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 12
+      },
+      "trace": {
+        "linearEstimate": [29.3450545455, 140.648636364],
+        "rank": 2,
+        "centroid": [43.75, 0],
+        "flattestDirection": [0.00228590536721, -0.999997387315],
+        "runStarts": [[29.3450545455, 140.648636364], [30.397925549, -40.2801313212]]
+      }
+    },
+    {
+      "name": "figure-outlier-least-squares",
+      "description": "The README's outlier figure, least squares.",
+      "problem": {
+        "positions": [[76, 28], [67, 86], [5, 94], [14, 44], [4, 10], [42, 57]],
+        "distances": [60.2, 55.2, 67.2, 28.5, 46.5, 19.5],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [33.3305035034, 40.670577862],
+        "residuals": [
+          -15.6889960276,
+          1.26584370836,
+          -6.81254522401,
+          -8.88486764085,
+          -4.06224814916,
+          -1.01189039235
+        ],
+        "rms": 8.06870894529,
+        "covariance": [[31.8993928212, -6.04875555211], [-6.04875555211, 35.5737737608]],
+        "standardDeviation": [5.64795474674, 5.96437538731],
+        "confidenceHalfWidths": {
+          "0.5": [4.18342361409, 4.41779546003],
+          "0.95": [15.68123631, 16.5597608486],
+          "0.99": [26.0037194831, 27.4605501315]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 21,
+        "evaluations": 23
+      },
+      "trace": {
+        "linearEstimate": [31.3554227652, 43.5959377067],
+        "rank": 2,
+        "centroid": [34.6666666667, 53.1666666667],
+        "flattestDirection": [-0.829585499088, 0.558379709251],
+        "runStarts": [[31.3554227652, 43.5959377067], [23.5926615897, 47.2249515131]]
+      }
+    },
+    {
+      "name": "figure-outlier-huber",
+      "description": "The README's outlier figure, Huber loss.",
+      "problem": {
+        "positions": [[76, 28], [67, 86], [5, 94], [14, 44], [4, 10], [42, 57]],
+        "distances": [60.2, 55.2, 67.2, 28.5, 46.5, 19.5],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [41.3076585281, 37.4333955171],
+        "residuals": [
+          -24.2479832584,
+          -0.256288064034,
+          0.0162689422278,
+          -0.413908981095,
+          -0.191765586991,
+          0.0788494989429
+        ],
+        "rms": 9.90155671499,
+        "covariance": [[1.75027202414, -0.144714403252], [-0.144714403252, 1.28358567907]],
+        "standardDeviation": [1.322978467, 1.13295440291],
+        "confidenceHalfWidths": {
+          "0.5": [1.01113789003, 0.865904588047],
+          "0.95": [4.19580713287, 3.59314855345],
+          "0.99": [7.68081975829, 6.57759652192]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 124,
+        "evaluations": 156
+      },
+      "trace": {
+        "linearEstimate": [31.3554227652, 43.5959377067],
+        "rank": 2,
+        "centroid": [34.6666666667, 53.1666666667],
+        "flattestDirection": [-0.829585499088, 0.558379709251],
+        "runStarts": [[31.3554227652, 43.5959377067], [17.5907881564, 53.3968124248]]
+      }
+    },
+    {
+      "name": "random-2d-00",
+      "description": "Seeded random problem: 7 anchors in 2D, noise 0.1 (standard deviations given), loss none.",
+      "problem": {
+        "positions": [
+          [19.8, 17.9],
+          [19.9, 61],
+          [0.5, 80.3],
+          [97.7, 33.4],
+          [41, 30.9],
+          [0.1, 73.8],
+          [14.5, 29.9]
+        ],
+        "distances": [47.763, 66.184, 93.291, 35.402, 31.339, 89.369, 54.912],
+        "standardDeviations": [0.09, 0.06, 0.09, 0.18, 0.2, 0.12, 0.12],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [67.4632472333, 15.0641982884],
+        "residuals": [
+          -0.0154669938668,
+          -0.0601739895072,
+          0.19582423201,
+          -0.0401159681634,
+          -0.499478765372,
+          0.00494184281264,
+          0.0898778763378
+        ],
+        "rms": 0.207501479919,
+        "covariance": [[0.00491279760234, 0.00517510529309], [0.00517510529309, 0.00954069725421]],
+        "standardDeviation": [0.070091351837, 0.0976764928435],
+        "confidenceHalfWidths": {
+          "0.5": [0.0472758983914, 0.0658817932581],
+          "0.95": [0.137376525228, 0.19144240811],
+          "0.99": [0.180543357987, 0.251597972534]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 11,
+        "evaluations": 13
+      },
+      "trace": {
+        "linearEstimate": [67.3110030752, 15.1671445488],
+        "rank": 2,
+        "centroid": [18.1921921922, 52.9195195195],
+        "flattestDirection": [0.797736224282, 0.6030065642],
+        "runStarts": [[67.3110030752, 15.1671445488], [41.1725764198, -4.80884570181]]
+      }
+    },
+    {
+      "name": "random-2d-01",
+      "description": "Seeded random problem: 3 anchors in 2D, noise 3.0, loss huber.",
+      "problem": {
+        "positions": [[56, 54.5], [29.2, 15], [29.7, 6]],
+        "distances": [32.49, 33.09, 35.231],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [61.2012109183, 22.3614888039],
+        "residuals": [0.0666659367616, -0.252993168542, 0.265825283415],
+        "rms": 0.215339245344,
+        "covariance": [[0.087801616376, -0.0333420908814], [-0.0333420908814, 0.125104143415]],
+        "standardDeviation": [0.29631337529, 0.35370064096],
+        "confidenceHalfWidths": {
+          "0.5": [0.29631337529, 0.35370064096],
+          "0.95": [3.76501841251, 4.49419275935],
+          "0.99": [18.862343834, 22.5154301507]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 14
+      },
+      "trace": {
+        "linearEstimate": [64.2489446072, 20.5596780893],
+        "rank": 2,
+        "centroid": [38.3, 25.1666666667],
+        "flattestDirection": [-0.86165531573, 0.507493957476],
+        "runStarts": [[64.2489446072, 20.5596780893], [24.7418845263, 43.8351424794]]
+      }
+    },
+    {
+      "name": "random-2d-02",
+      "description": "Seeded random problem: 7 anchors in 2D, noise 3.0, loss none.",
+      "problem": {
+        "positions": [
+          [1.1, 72.8],
+          [35.5, 24.8],
+          [52.6, 76.1],
+          [80.6, 31.8],
+          [18.4, 34.9],
+          [19.2, 74.3],
+          [68.3, 45.1]
+        ],
+        "distances": [45.452, 28.115, 27.843, 44.866, 22.797, 29.516, 29.548],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [38.968956794, 50.9051774167],
+        "residuals": [
+          -1.70910178079,
+          -1.78034698925,
+          0.802844792713,
+          0.939584403515,
+          3.26538069963,
+          1.11289773441,
+          0.352003016627
+        ],
+        "rms": 1.67516316972,
+        "covariance": [[1.04655660671, 0.152124923967], [0.152124923967, 1.25793831345]],
+        "standardDeviation": [1.02301349292, 1.12157849188],
+        "confidenceHalfWidths": {
+          "0.5": [0.743410446339, 0.815036334339],
+          "0.95": [2.62973990252, 2.88310929847],
+          "0.99": [4.12493667762, 4.52236484659]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [39.5513833683, 50.7845617783],
+        "rank": 2,
+        "centroid": [39.3857142857, 51.4],
+        "flattestDirection": [0.466999765314, 0.884257439435],
+        "runStarts": [[39.5513833683, 50.7845617783], [39.5594090693, 52.0231904348]]
+      }
+    },
+    {
+      "name": "random-2d-03",
+      "description": "Seeded random problem: 4 anchors in 2D, noise 1.0 (standard deviations given), loss cauchy.",
+      "problem": {
+        "positions": [[81.1, 36.7], [26.6, 11.8], [25.8, 66.6], [85.1, 66.1]],
+        "distances": [64.513, 58.927, 3.182, 60.617],
+        "standardDeviations": [1.93, 2, 0.61, 1.34],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [24.9279330554, 69.7242623227],
+        "residuals": [0.647593972002, -0.978609396867, 0.0616886127881, -0.335884235878],
+        "rms": 0.611080602103,
+        "covariance": [[1.46936870487, 0.446194549201], [0.446194549201, 0.492886600643]],
+        "standardDeviation": [1.21217519562, 0.702058829902],
+        "confidenceHalfWidths": {
+          "0.5": [0.817599744886, 0.473531484804],
+          "0.95": [2.37581972636, 1.37601002164],
+          "0.99": [3.12235638991, 1.80838370688]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 31,
+        "evaluations": 39
+      },
+      "trace": {
+        "linearEstimate": [25.0219383793, 70.1757345889],
+        "rank": 2,
+        "centroid": [38.5752801711, 60.7518700045],
+        "flattestDirection": [-0.141556218992, -0.989930218179],
+        "runStarts": [[25.0219383793, 70.1757345889], [22.9602519455, 55.9638849666]]
+      }
+    },
+    {
+      "name": "random-2d-04",
+      "description": "Seeded random problem: 7 anchors in 2D, noise 0.1, loss none.",
+      "problem": {
+        "positions": [
+          [96.2, 25.1],
+          [83.6, 74.2],
+          [24.9, 67.6],
+          [20.6, 32.1],
+          [6.4, 77.2],
+          [54.3, 12.4],
+          [66.4, 50.7]
+        ],
+        "distances": [66.05, 39.465, 19.933, 42.156, 39.57, 54.989, 26.629],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [44.7957986429, 66.5740334113],
+        "residuals": [
+          -0.000871583642834,
+          0.0814462293728,
+          -0.0107659114038,
+          -0.0383593774288,
+          0.269032610896,
+          0.0124157952706,
+          0.180074079874
+        ],
+        "rms": 0.127156240542,
+        "covariance": [[0.00531732454365, 0.00167255442106], [0.00167255442106, 0.00959515263363]],
+        "standardDeviation": [0.0729199872713, 0.097954849975],
+        "confidenceHalfWidths": {
+          "0.5": [0.0529899954002, 0.0711825007633],
+          "0.95": [0.187446794735, 0.251800958058],
+          "0.99": [0.29402381504, 0.394967961036]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [44.7843664931, 66.6700006197],
+        "rank": 2,
+        "centroid": [50.3428571429, 48.4714285714],
+        "flattestDirection": [0.39756525427, 0.917573903616],
+        "runStarts": [[44.7843664931, 66.6700006197], [33.3418163944, 40.1384355041]]
+      }
+    },
+    {
+      "name": "random-2d-05",
+      "description": "Seeded random problem: 7 anchors in 2D (nearly collinear), noise 3.0, first distance 20 too long, loss huber.",
+      "problem": {
+        "positions": [
+          [33.9, 1.89],
+          [99.6, 1.95],
+          [64.2, 0.01],
+          [46.7, 0.07],
+          [21.8, 1.02],
+          [12.5, 1.73],
+          [20.5, 0.99]
+        ],
+        "distances": [122.511, 93.654, 91.951, 95.209, 109.557, 108.881, 108.059],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [79.9994420602, -90.0762351164],
+        "residuals": [
+          -19.6375488099,
+          0.436434270719,
+          -0.489794416071,
+          0.890930006156,
+          -1.45658784302,
+          5.06881125344,
+          0.721709612315
+        ],
+        "rms": 7.70151018041,
+        "covariance": [[28.5859433309, 8.90044827569], [8.90044827569, 5.84369129398]],
+        "standardDeviation": [5.34658239728, 2.41737280823],
+        "confidenceHalfWidths": {
+          "0.5": [4.02254186084, 1.81872878632],
+          "0.95": [15.8457517481, 7.164406448],
+          "0.99": [27.573144754, 12.4667620197]
+        },
+        "ambiguous": true,
+        "alternativePoint": [78.1945852691, 92.4327733408],
+        "degenerateGeometry": false,
+        "iterations": 55,
+        "evaluations": 77
+      },
+      "trace": {
+        "linearEstimate": [80.958532812, -439.336941289],
+        "rank": 2,
+        "centroid": [42.7428571429, 1.09428571429],
+        "flattestDirection": [-0.000186874790179, -0.999999982539],
+        "runStarts": [[80.958532812, -439.336941289], [80.0335144014, 92.2508755445]]
+      }
+    },
+    {
+      "name": "random-2d-06",
+      "description": "Seeded random problem: 6 anchors in 2D, noise 1.0 (standard deviations given), loss none.",
+      "problem": {
+        "positions": [
+          [49.3, 64.6],
+          [92.2, 98.4],
+          [40.8, 50.4],
+          [10.9, 55.4],
+          [69.2, 81.9],
+          [21.4, 29.9]
+        ],
+        "distances": [43.958, 33.973, 52.002, 82.002, 27.853, 79.638],
+        "standardDeviations": [1.63, 0.72, 1.33, 0.65, 0.61, 1.69],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [91.9291784972, 64.9085478859],
+        "residuals": [
+          -1.32770489024,
+          -0.480452933522,
+          1.14582079781,
+          -0.416828241703,
+          0.525248714558,
+          -0.898153387449
+        ],
+        "rms": 0.872052378034,
+        "covariance": [[0.197086591488, 0.0460020796373], [0.0460020796373, 0.340134527629]],
+        "standardDeviation": [0.443944356297, 0.583210534567],
+        "confidenceHalfWidths": {
+          "0.5": [0.29943591798, 0.393369527772],
+          "0.95": [0.870114949483, 1.14307164315],
+          "0.99": [1.1435248821, 1.50225078508]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [92.7692668456, 64.1206995706],
+        "rank": 2,
+        "centroid": [53.01878114, 73.0277966269],
+        "flattestDirection": [0.510005887217, -0.860170910345],
+        "runStarts": [[92.7692668456, 64.1206995706], [64.563819834, 111.062692501]]
+      }
+    },
+    {
+      "name": "random-2d-07",
+      "description": "Seeded random problem: 4 anchors in 2D, noise 3.0, loss cauchy.",
+      "problem": {
+        "positions": [[16.3, 3.9], [77.7, 66.5], [50.1, 25.7], [30.1, 41.2]],
+        "distances": [27.897, 53.222, 6.513, 19.858],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [41.9316765016, 24.6029555611],
+        "residuals": [5.05137187553, 1.86643162226, 1.72866338036, 0.524601721706],
+        "rms": 2.84004440434,
+        "covariance": [[7.9330296186, -2.23054611878], [-2.23054611878, 10.9911359698]],
+        "standardDeviation": [2.81656344125, 3.3152882182],
+        "confidenceHalfWidths": {
+          "0.5": [2.47684062274, 2.91541117614],
+          "0.95": [17.6492687445, 20.7743989969],
+          "0.99": [53.8508521212, 63.3861438953]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 248,
+        "evaluations": 322
+      },
+      "trace": {
+        "linearEstimate": [42.6714114772, 23.2696077034],
+        "rank": 2,
+        "centroid": [43.55, 34.325],
+        "flattestDirection": [0.702118721161, -0.712059900146],
+        "runStarts": [[42.6714114772, 23.2696077034], [33.8061649947, 32.8435147968]]
+      }
+    },
+    {
+      "name": "random-2d-08",
+      "description": "Seeded random problem: 7 anchors in 2D, noise 1.0, loss none.",
+      "problem": {
+        "positions": [
+          [51.5, 66.5],
+          [42.9, 44.8],
+          [9.1, 91.6],
+          [36.5, 82.6],
+          [77, 25.3],
+          [94.4, 47.1],
+          [33.9, 55.8]
+        ],
+        "distances": [50.483, 64.153, 91.986, 64.014, 50.919, 26.423, 69.113],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [100.314815744, 72.3144710227],
+        "residuals": [
+          -1.32311483537,
+          -0.485840627365,
+          1.24529431236,
+          0.62440046591,
+          1.55900604748,
+          -0.524069631379,
+          -0.675762303882
+        ],
+        "rms": 1.0063449689,
+        "covariance": [[0.319404235292, -0.154084186776], [-0.154084186776, 0.756780460642]],
+        "standardDeviation": [0.565158593044, 0.869931296507],
+        "confidenceHalfWidths": {
+          "0.5": [0.410693314226, 0.632167628182],
+          "0.95": [1.45278641353, 2.23622958905],
+          "0.99": [2.27880025556, 3.50768737342]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 18,
+        "evaluations": 20
+      },
+      "trace": {
+        "linearEstimate": [99.9923444303, 72.7246451502],
+        "rank": 2,
+        "centroid": [49.3285714286, 59.1],
+        "flattestDirection": [-0.600495216496, -0.799628348025],
+        "runStarts": [[99.9923444303, 72.7246451502], [50.8536323441, 6.45122467701]]
+      }
+    },
+    {
+      "name": "random-2d-09",
+      "description": "Seeded random problem: 3 anchors in 2D, noise 1.0 (standard deviations given), loss huber.",
+      "problem": {
+        "positions": [[91.9, 99.5], [46, 57.4], [48.8, 95.8]],
+        "distances": [91.104, 57.99, 42.895],
+        "standardDeviations": [1.9, 1.01, 1.31],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [4.65483367692, 97.9591466942],
+        "residuals": [-3.84522808765, -0.0722379675447, 1.30293687651],
+        "rms": 2.3444005541,
+        "covariance": [[1.39984671193, 1.4957969825], [1.4957969825, 3.67219858968]],
+        "standardDeviation": [1.18315117882, 1.91629814739],
+        "confidenceHalfWidths": {
+          "0.5": [0.798023343044, 1.29252345873],
+          "0.95": [2.31893369875, 3.75587535252],
+          "0.99": [3.04759547692, 4.93605692238]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 92,
+        "evaluations": 115
+      },
+      "trace": {
+        "linearEstimate": [-4.81351683972, 100.236129809],
+        "rank": 2,
+        "centroid": [53.796806727, 75.8989022101],
+        "flattestDirection": [0.819971202876, -0.57240477501],
+        "runStarts": [[-4.81351683972, 100.236129809], [91.4445085876, 37.3730868836]]
+      }
+    },
+    {
+      "name": "random-2d-10",
+      "description": "Seeded random problem: 7 anchors in 2D, noise 3.0, loss none.",
+      "problem": {
+        "positions": [
+          [52.1, 85.5],
+          [7, 6.3],
+          [62, 76.7],
+          [39.9, 2.2],
+          [76.3, 63.1],
+          [68.6, 43.2],
+          [67, 41.7]
+        ],
+        "distances": [7.912, 89.469, 7.512, 77.852, 26.022, 34.821, 36.47],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [56.2406421699, 78.1329619794],
+        "residuals": [
+          0.538926977308,
+          -2.37930331873,
+          -1.57705411567,
+          -0.180697052968,
+          -0.954734843397,
+          2.2338992527,
+          1.51847851006
+        ],
+        "rms": 1.5435987245,
+        "covariance": [[1.56127142735, 0.356457080293], [0.356457080293, 0.803026911618]],
+        "standardDeviation": [1.2495084743, 0.896117688486],
+        "confidenceHalfWidths": {
+          "0.5": [0.908001369493, 0.65119693472],
+          "0.95": [3.21196378752, 2.30354385262],
+          "0.99": [5.0381968276, 3.61327465011]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 15,
+        "evaluations": 17
+      },
+      "trace": {
+        "linearEstimate": [60.0668679724, 77.5989267595],
+        "rank": 2,
+        "centroid": [53.2714285714, 45.5285714286],
+        "flattestDirection": [-0.851618902577, 0.524161468227],
+        "runStarts": [[60.0668679724, 77.5989267595], [81.0420444612, 62.8679891144]]
+      }
+    },
+    {
+      "name": "random-2d-11",
+      "description": "Seeded random problem: 7 anchors in 2D (nearly collinear), noise 0.1, first distance 20 too long, loss cauchy.",
+      "problem": {
+        "positions": [
+          [93, 0.52],
+          [96.5, 0.29],
+          [60.2, 0.16],
+          [9.1, 0.12],
+          [73.9, 1.99],
+          [80.4, 1.07],
+          [55.1, 0.14]
+        ],
+        "distances": [107.519, 90.771, 62.439, 47.87, 71.416, 76.943, 59.416],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [18.6639376964, 47.0261865579],
+        "residuals": [
+          -19.8339069285,
+          0.0184472331526,
+          0.184349592365,
+          0.001277836169,
+          -0.146927615948,
+          0.0200591368107,
+          -0.0367011987049
+        ],
+        "rms": 7.49706159414,
+        "covariance": [[0.0123262442368, 0.00753789529974], [0.00753789529974, 0.0105584232345]],
+        "standardDeviation": [0.111023620175, 0.102754188404],
+        "confidenceHalfWidths": {
+          "0.5": [0.0863765329389, 0.0799429033683],
+          "0.95": [0.381026683903, 0.352646469309],
+          "0.99": [0.740352648234, 0.685208565365]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 72,
+        "evaluations": 99
+      },
+      "trace": {
+        "linearEstimate": [7.49014224764, 261.09077899],
+        "rank": 2,
+        "centroid": [66.8857142857, 0.612857142857],
+        "flattestDirection": [0.00770682761631, -0.999970301963],
+        "runStarts": [[7.49014224764, 261.09077899], [19.3850437916, -46.5382105803]]
+      }
+    },
+    {
+      "name": "random-2d-12",
+      "description": "Seeded random problem: 5 anchors in 2D, noise 1.0 (standard deviations given), loss none.",
+      "problem": {
+        "positions": [[78, 83.5], [24.1, 37.1], [95.7, 66.1], [27.3, 61.5], [57.9, 62.6]],
+        "distances": [61.917, 52.123, 85.117, 29.495, 51.011],
+        "standardDeviations": [1.46, 1.62, 0.61, 1.23, 0.9],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [13.9642436111, 88.2983843898],
+        "residuals": [
+          2.29828314238,
+          0.0690312087695,
+          -0.420470307286,
+          0.438189010969,
+          -0.111514249036
+        ],
+        "rms": 1.0647169602,
+        "covariance": [[0.448576695591, 0.50971019226], [0.50971019226, 1.29428539238]],
+        "standardDeviation": [0.669758684595, 1.13766664378],
+        "confidenceHalfWidths": {
+          "0.5": [0.451745367864, 0.767344490372],
+          "0.95": [1.31270290014, 2.22978564823],
+          "0.99": [1.72518404609, 2.93043507873]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 12
+      },
+      "trace": {
+        "linearEstimate": [12.4783080236, 93.0343507345],
+        "rank": 2,
+        "centroid": [72.2396831281, 64.2136670473],
+        "flattestDirection": [0.207843158003, -0.978162165324],
+        "runStarts": [[12.4783080236, 93.0343507345], [28.7921530477, 18.5145139886]]
+      }
+    },
+    {
+      "name": "random-2d-13",
+      "description": "Seeded random problem: 6 anchors in 2D, noise 1.0, first distance 20 too long, loss huber.",
+      "problem": {
+        "positions": [
+          [46.4, 42.8],
+          [20.9, 38.1],
+          [58.6, 54.1],
+          [50.6, 61.7],
+          [33.5, 37.1],
+          [64.5, 23.4]
+        ],
+        "distances": [57.621, 45.464, 31.412, 19.034, 42.913, 60.452],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [40.729221134, 79.3336945551],
+        "residuals": [
+          -20.6498143172,
+          0.289858607185,
+          -0.491067313864,
+          1.1744007058,
+          -0.0650526281532,
+          0.323226157417
+        ],
+        "rms": 8.44815483269,
+        "covariance": [[8.48546230928, 1.26432755277], [1.26432755277, 1.90995120095]],
+        "standardDeviation": [2.91298168708, 1.38200984112],
+        "confidenceHalfWidths": {
+          "0.5": [2.25677707061, 1.07068579752],
+          "0.95": [9.80983864857, 4.65409501619],
+          "0.99": [18.7898386562, 8.91448856374]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 55,
+        "evaluations": 71
+      },
+      "trace": {
+        "linearEstimate": [40.2384385784, 79.2552568841],
+        "rank": 2,
+        "centroid": [45.75, 42.8666666667],
+        "flattestDirection": [0.147245362024, -0.989099996645],
+        "runStarts": [[40.2384385784, 79.2552568841], [51.5690782367, 6.51848002805]]
+      }
+    },
+    {
+      "name": "random-3d-14",
+      "description": "Seeded random problem: 7 anchors in 3D, noise 3.0, loss none.",
+      "problem": {
+        "positions": [
+          [23.2, 51.4, 15],
+          [36.2, 43, 45],
+          [48.8, 46.3, 54.2],
+          [65.7, 67.3, 33.7],
+          [18.6, 70.1, 94.3],
+          [83, 65.3, 95],
+          [67, 74.1, 92.6]
+        ],
+        "distances": [64.172, 62.12, 63.511, 53.5, 113.494, 99.072, 96.259],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [81.0144902168, 24.2950186641, 7.45003226981],
+        "residuals": [
+          0.12572394865,
+          -0.734212257984,
+          -2.62132873881,
+          -0.840500988559,
+          2.85281688358,
+          -2.37480462696,
+          3.37763536248
+        ],
+        "rms": 2.18172154335,
+        "covariance": [
+          [8.44290337734, 6.55190014828, 0.0850542904232],
+          [6.55190014828, 24.8232427975, -11.9282990416],
+          [0.0850542904232, -11.9282990416, 9.78820071039]
+        ],
+        "standardDeviation": [2.90566745815, 4.9822929257, 3.12861002849],
+        "confidenceHalfWidths": {
+          "0.5": [2.15221941467, 3.69036984401, 2.31735232653],
+          "0.95": [8.06742619098, 13.8330628053, 8.68641399912],
+          "0.99": [13.3779686419, 22.9389493068, 14.4044173866]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 16,
+        "evaluations": 19
+      },
+      "trace": {
+        "linearEstimate": [74.426747992, 37.5822727119, 8.49066230309],
+        "rank": 3,
+        "centroid": [48.9285714286, 59.6428571429, 61.4],
+        "flattestDirection": [-0.101394439463, 0.969828584624, -0.22170179091],
+        "runStarts": [
+          [74.426747992, 37.5822727119, 8.49066230309],
+          [75.8283930909, 73.8995656395, -3.88951481726]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-15",
+      "description": "Seeded random problem: 6 anchors in 3D, noise 0.1 (standard deviations given), first distance 20 too long, loss cauchy.",
+      "problem": {
+        "positions": [
+          [77.5, 38.3, 76.3],
+          [16.1, 40.1, 44.9],
+          [49.9, 93.3, 72.5],
+          [45.9, 47.2, 23.3],
+          [0.6, 95.6, 15.9],
+          [79.7, 61.3, 6.2]
+        ],
+        "distances": [61.067, 62.03, 88.744, 49.21, 113.88, 64.494],
+        "standardDeviations": [0.16, 0.12, 0.15, 0.2, 0.11, 0.14],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [70.9956819799, 11.280359266, 45.9236211809],
+        "residuals": [
+          -19.895510733,
+          -0.0206830194182,
+          0.0172143645318,
+          0.103710870618,
+          -0.00826652879273,
+          -0.0293143878611
+        ],
+        "rms": 8.12243554465,
+        "covariance": [
+          [0.0208342654486, 0.0134690078357, 0.00671838008236],
+          [0.0134690078357, 0.0185223444209, 0.0148998009392],
+          [0.00671838008236, 0.0148998009392, 0.0429406103541]
+        ],
+        "standardDeviation": [0.144340796203, 0.136096820025, 0.207221162901],
+        "confidenceHalfWidths": {
+          "0.5": [0.0973563875744, 0.0917959101412, 0.139768550401],
+          "0.95": [0.282902762059, 0.266744865659, 0.406146016121],
+          "0.99": [0.371797252558, 0.35056217714, 0.533766343716]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 120,
+        "evaluations": 146
+      },
+      "trace": {
+        "linearEstimate": [67.8260932966, 13.9585798803, 40.156294323],
+        "rank": 3,
+        "centroid": [37.3105826664, 66.221991012, 37.0122423411],
+        "flattestDirection": [-0.380907344516, -0.882131234789, -0.277045266165],
+        "runStarts": [
+          [67.8260932966, 13.9585798803, 40.156294323],
+          [96.2620069315, 69.7938396412, 64.3005724841]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-16",
+      "description": "Seeded random problem: 7 anchors in 3D, noise 0.1, loss none.",
+      "problem": {
+        "positions": [
+          [6.7, 82.9, 27.5],
+          [98.4, 22.6, 92.5],
+          [74.2, 82.5, 29.4],
+          [23.1, 41.4, 6.7],
+          [21.3, 97.2, 70.7],
+          [80.6, 79.2, 27.7],
+          [78.4, 32.2, 27.3]
+        ],
+        "distances": [90.053, 68.804, 27.528, 82.113, 85.199, 22.33, 39.609],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [94.2834872926, 66.3035232716, 39.4920652782],
+        "residuals": [
+          -0.107906105038,
+          0.0203036048366,
+          0.176189246873,
+          0.121991820362,
+          -0.0220261090476,
+          -0.135186641481,
+          -0.0617886714723
+        ],
+        "rms": 0.107277368309,
+        "covariance": [
+          [0.00711697225178, 0.00137239061443, -0.00414214854784],
+          [0.00137239061443, 0.010889882547, 0.00307677441376],
+          [-0.00414214854784, 0.00307677441376, 0.0180650098095]
+        ],
+        "standardDeviation": [0.0843621494023, 0.104354600028, 0.134406137544],
+        "confidenceHalfWidths": {
+          "0.5": [0.0624867981014, 0.077295147991, 0.0995542342128],
+          "0.95": [0.234226876757, 0.289734818433, 0.373171262668],
+          "0.99": [0.388411339399, 0.48045847879, 0.618818608544]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 9,
+        "evaluations": 11
+      },
+      "trace": {
+        "linearEstimate": [94.2950401664, 66.2270166525, 39.44544553],
+        "rank": 3,
+        "centroid": [54.6714285714, 62.5714285714, 40.2571428571],
+        "flattestDirection": [0.598147486631, 0.72813221922, -0.334728330995],
+        "runStarts": [
+          [94.2950401664, 66.2270166525, 39.44544553],
+          [62.3814048587, 27.4687298476, 57.3447371478]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-17",
+      "description": "Seeded random problem: 7 anchors in 3D (nearly coplanar), noise 3.0, first distance 20 too long, loss huber.",
+      "problem": {
+        "positions": [
+          [36.5, 26.1, 1.43],
+          [81.4, 45.2, 0.49],
+          [66.8, 51.8, 1.37],
+          [16.1, 82.1, 1.65],
+          [52.9, 54.4, 1.34],
+          [33.2, 94.9, 0.08],
+          [73.3, 83.8, 1.44]
+        ],
+        "distances": [130.17, 120.526, 112.253, 94.34, 105.787, 103.665, 118.341],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [24.1848191513, 95.0322501591, 100.297261952],
+        "residuals": [
+          -9.0169799087,
+          4.84672276636,
+          3.81458483715,
+          5.47928513835,
+          4.97436987788,
+          -3.04298168883,
+          -7.38505074939
+        ],
+        "rms": 5.82989021174,
+        "covariance": [
+          [235.199254771, 74.9955785101, 36.6141630019],
+          [74.9955785101, 223.901039238, -47.2279356094],
+          [36.6141630019, -47.2279356094, 33.6947607923]
+        ],
+        "standardDeviation": [15.3362073138, 14.9633231349, 5.80471883835],
+        "confidenceHalfWidths": {
+          "0.5": [11.359484044, 11.0832898199, 4.29953831969],
+          "0.95": [42.5801377259, 41.5448452726, 16.1164832047],
+          "0.99": [70.6093534393, 68.8925593035, 26.7254762333]
+        },
+        "ambiguous": true,
+        "alternativePoint": [23.2903430284, 93.2709422153, -98.368162051],
+        "degenerateGeometry": false,
+        "iterations": 12,
+        "evaluations": 16
+      },
+      "trace": {
+        "linearEstimate": [27.6648551588, 96.8605727682, 59.1971799708],
+        "rank": 3,
+        "centroid": [51.4571428571, 62.6142857143, 1.11428571429],
+        "flattestDirection": [0.00560004306722, 0.00725018003897, 0.999958036323],
+        "runStarts": [
+          [27.6648551588, 96.8605727682, 59.1971799708],
+          [23.0730860121, 93.5929281187, -98.2166554181]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-18",
+      "description": "Seeded random problem: 4 anchors in 3D, noise 1.0 (standard deviations given), loss none.",
+      "problem": {
+        "positions": [[42.6, 14.8, 68.2], [57.5, 99.2, 67.1], [89.8, 0.2, 37.2], [21.8, 56.4, 4.6]],
+        "distances": [80.475, 48.642, 104.274, 37.357],
+        "standardDeviations": [0.73, 1.67, 0.92, 0.7],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [28.5362400938, 83.8856574284, 29.3765799443],
+        "residuals": [0.010249268633, 1.3228366054, -0.265618422198, 0.25572668403],
+        "rms": 0.686649658711,
+        "covariance": [
+          [3.31082035173, 0.609622001651, -1.39955970697],
+          [0.609622001651, 0.420865012137, -0.301356325134],
+          [-1.39955970697, -0.301356325134, 1.25000691347]
+        ],
+        "standardDeviation": [1.81956597894, 0.648741097925, 1.11803708055],
+        "confidenceHalfWidths": {
+          "0.5": [1.2272786026, 0.437569221082, 0.754104551167],
+          "0.95": [3.56628378622, 1.27150918722, 2.19131241125],
+          "0.99": [4.6868913683, 1.67104633045, 2.87987267452]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 14,
+        "evaluations": 17
+      },
+      "trace": {
+        "linearEstimate": [28.442342901, 84.6705095998, 29.782899041],
+        "rank": 3,
+        "centroid": [46.019081094, 32.7410748661, 37.6329413812],
+        "flattestDirection": [-0.776337972423, -0.630308776222, -0.00319361732467],
+        "runStarts": [
+          [28.442342901, 84.6705095998, 29.782899041],
+          [-0.402407238123, 60.3903705388, 29.257535187]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-19",
+      "description": "Seeded random problem: 8 anchors in 3D, noise 0.1, first distance 20 too long, loss cauchy.",
+      "problem": {
+        "positions": [
+          [35.2, 83.1, 81.2],
+          [92.9, 79.9, 80.4],
+          [86.3, 86.5, 74.5],
+          [55.3, 54.3, 19.6],
+          [62.8, 79.9, 79.3],
+          [47.6, 79.4, 2.8],
+          [84.2, 68.1, 71.8],
+          [38.5, 86.7, 73.9]
+        ],
+        "distances": [94.801, 98.305, 95.653, 48.021, 79.773, 71.101, 81.743, 74.487],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [24.9293399401, 22.4346541943, 38.8034891864],
+        "residuals": [
+          -20.0799536411,
+          -0.0576269592176,
+          -0.0236774380402,
+          0.0055681963721,
+          0.0794905686829,
+          -0.000643573968858,
+          0.0317190601296,
+          -0.0157803424471
+        ],
+        "rms": 7.09943681749,
+        "covariance": [
+          [0.0128556819479, -0.0085007906588, -0.00157132355506],
+          [-0.0085007906588, 0.00759836702421, 0.0000986739414755],
+          [-0.00157132355506, 0.0000986739414755, 0.00526783937231]
+        ],
+        "standardDeviation": [0.113382899715, 0.0871686126092, 0.072579882697],
+        "confidenceHalfWidths": {
+          "0.5": [0.086137027142, 0.066222024389, 0.055138961356],
+          "0.95": [0.350304971499, 0.269313965618, 0.224240990514],
+          "0.99": [0.628790345159, 0.483413126205, 0.402508046691]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 159,
+        "evaluations": 221
+      },
+      "trace": {
+        "linearEstimate": [42.4989292242, 27.9694449221, 28.6972270577],
+        "rank": 3,
+        "centroid": [62.85, 77.2375, 60.4375],
+        "flattestDirection": [0.155718852866, 0.962214703103, -0.223370776948],
+        "runStarts": [
+          [42.4989292242, 27.9694449221, 28.6972270577],
+          [41.6861397729, 125.977923871, 14.7667118218]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-20",
+      "description": "Seeded random problem: 5 anchors in 3D, noise 0.1, loss none.",
+      "problem": {
+        "positions": [
+          [0.5, 80.4, 20.2],
+          [62.8, 34.3, 64.6],
+          [26.4, 77.7, 73.9],
+          [26.5, 86.7, 6.5],
+          [73.9, 17.6, 56.6]
+        ],
+        "distances": [47.489, 45.375, 31.383, 45.859, 62.594],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [37.9280943591, 67.7175714046, 46.5538783844],
+        "residuals": [
+          0.0108226136934,
+          0.0233289797812,
+          -0.0723595142301,
+          -0.0851307109304,
+          -0.0906119442399
+        ],
+        "rms": 0.0653529371136,
+        "covariance": [
+          [0.0307381275162, 0.0253622067223, -0.0015930991579],
+          [0.0253622067223, 0.0290281828675, 0.00130852643646],
+          [-0.0015930991579, 0.00130852643646, 0.00621727876277]
+        ],
+        "standardDeviation": [0.175322923533, 0.170376591313, 0.078849722655],
+        "confidenceHalfWidths": {
+          "0.5": [0.143150567623, 0.139111904277, 0.0643805289549],
+          "0.95": [0.754353655519, 0.73307130569, 0.339262974417],
+          "0.99": [1.7400525256, 1.6909609539, 0.78257113379]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 10,
+        "evaluations": 12
+      },
+      "trace": {
+        "linearEstimate": [37.806897633, 67.6459744506, 46.5860052258],
+        "rank": 3,
+        "centroid": [38.02, 59.34, 44.36],
+        "flattestDirection": [0.724677070379, 0.689074312487, -0.00444246976166],
+        "runStarts": [
+          [37.806897633, 67.6459744506, 46.5860052258],
+          [29.6719628402, 59.8670564888, 46.6044907414]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-21",
+      "description": "Seeded random problem: 7 anchors in 3D, noise 0.1 (standard deviations given), first distance 20 too long, loss huber.",
+      "problem": {
+        "positions": [
+          [2.7, 63.5, 19.7],
+          [12.1, 70.2, 94.7],
+          [79.5, 17.5, 3.5],
+          [11.1, 72.3, 31],
+          [4.1, 42.7, 12.5],
+          [65.7, 93, 72.6],
+          [8.9, 55.8, 6.2]
+        ],
+        "distances": [147.8, 103.508, 86.845, 119.907, 123.552, 90.019, 128.376],
+        "standardDeviations": [0.07, 0.12, 0.08, 0.15, 0.1, 0.05, 0.1],
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "huber", "k": 1.345 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [95.9444000141, 9.70669546865, 88.4453584357],
+        "residuals": [
+          -20.0730958144,
+          0.0702016060495,
+          0.0277103704875,
+          0.161577037099,
+          0.107408965823,
+          0.000851676845826,
+          -0.0575707676682
+        ],
+        "rms": 7.58735631209,
+        "covariance": [
+          [0.0153308947458, 0.00653451265864, -0.00607008656542],
+          [0.00653451265864, 0.00576701338066, -0.00107891460615],
+          [-0.00607008656542, -0.00107891460615, 0.00714583989253]
+        ],
+        "standardDeviation": [0.123817990397, 0.0759408544899, 0.0845330698161],
+        "confidenceHalfWidths": {
+          "0.5": [0.0835139654124, 0.0512213279746, 0.0570166891436],
+          "0.95": [0.242678801815, 0.148841339755, 0.165681772342],
+          "0.99": [0.31893400797, 0.195610678332, 0.217742758351]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 69,
+        "evaluations": 88
+      },
+      "trace": {
+        "linearEstimate": [109.673539166, -9.87870895814, 107.459006564],
+        "rank": 3,
+        "centroid": [38.992465401, 65.9379434542, 40.430664802],
+        "flattestDirection": [-0.166110866315, -0.756629388232, 0.632391610441],
+        "runStarts": [
+          [109.673539166, -9.87870895814, 107.459006564],
+          [117.02385865, 105.722917921, 8.19490228184]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-22",
+      "description": "Seeded random problem: 5 anchors in 3D, noise 1.0, loss none.",
+      "problem": {
+        "positions": [
+          [90.1, 72.1, 88.3],
+          [35.1, 40.1, 88.5],
+          [55.3, 92.8, 76.7],
+          [82.5, 20.3, 32.2],
+          [35.5, 9.2, 44.2]
+        ],
+        "distances": [48.221, 52.679, 41.115, 50.522, 60.424],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "none" },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [62.4782462816, 62.9882653602, 49.7135963052],
+        "residuals": [
+          0.0997567896749,
+          0.026086777554,
+          -0.267322877617,
+          -0.224041025884,
+          0.00284012176927
+        ],
+        "rms": 0.1626627834,
+        "covariance": [
+          [0.0716811605314, -0.0114858473787, 0.0102807719152],
+          [-0.0114858473787, 0.0349684915724, -0.0147426354285],
+          [0.0102807719152, -0.0147426354285, 0.0445519467584]
+        ],
+        "standardDeviation": [0.267733375826, 0.186998640563, 0.211073320812],
+        "confidenceHalfWidths": {
+          "0.5": [0.218603385963, 0.152683750658, 0.172340644768],
+          "0.95": [1.15196374033, 0.804590211269, 0.908175199956],
+          "0.99": [2.65721177474, 1.85593218638, 2.09486961296]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 12,
+        "evaluations": 14
+      },
+      "trace": {
+        "linearEstimate": [62.5569934835, 62.7500341403, 50.0923744929],
+        "rank": 3,
+        "centroid": [59.7, 46.9, 65.98],
+        "flattestDirection": [0.360605023747, -0.555761528733, 0.749061506172],
+        "runStarts": [
+          [62.5569934835, 62.7500341403, 50.0923744929],
+          [76.9918240784, 40.6200573415, 79.8617132988]
+        ]
+      }
+    },
+    {
+      "name": "random-3d-23",
+      "description": "Seeded random problem: 5 anchors in 3D (nearly coplanar), noise 1.0, loss cauchy.",
+      "problem": {
+        "positions": [
+          [93.7, 38.4, 1.82],
+          [62.7, 72.5, 0.13],
+          [99.3, 83.7, 1.1],
+          [23.2, 92.7, 0.2],
+          [41.9, 88.7, 1.33]
+        ],
+        "distances": [84.894, 78.723, 75.936, 99.709, 86.339],
+        "standardDeviations": null,
+        "initialGuess": null
+      },
+      "solver": {
+        "robustLoss": { "type": "cauchy", "k": 2.385 },
+        "mirrorCheck": true,
+        "maxEvaluations": 1000,
+        "costRelativeTolerance": 1e-10,
+        "parameterRelativeTolerance": 1e-10
+      },
+      "positionUnique": true,
+      "expected": {
+        "point": [85.9319053459, 79.3788492387, 75.552132504],
+        "residuals": [
+          -0.182508789724,
+          0.495293747725,
+          -0.169923600489,
+          -0.761090073441,
+          0.463174473615
+        ],
+        "rms": 0.469316114738,
+        "covariance": [
+          [1.59737839387, 1.22182274707, -0.436690714451],
+          [1.22182274707, 3.30000206398, -0.505170357349],
+          [-0.436690714451, -0.505170357349, 0.290533472238]
+        ],
+        "standardDeviation": [1.26387435842, 1.81659078055, 0.53901156967],
+        "confidenceHalfWidths": {
+          "0.5": [1.07771196525, 1.54901601344, 0.459617852182],
+          "0.95": [6.75016136743, 9.70213599606, 2.87877908904],
+          "0.99": [18.310532326, 26.3180782084, 7.80899517804]
+        },
+        "ambiguous": false,
+        "alternativePoint": null,
+        "degenerateGeometry": false,
+        "iterations": 90,
+        "evaluations": 125
+      },
+      "trace": {
+        "linearEstimate": [86.2004885496, 79.5395903706, 82.4608260843],
+        "rank": 3,
+        "centroid": [64.16, 75.2, 0.916],
+        "flattestDirection": [-0.00778370199612, 0.0117097118171, 0.99990114343],
+        "runStarts": [
+          [86.2004885496, 79.5395903706, 82.4608260843],
+          [87.0918049281, 77.6339096391, -73.4495788999]
+        ]
+      }
+    }
+  ]
+}
