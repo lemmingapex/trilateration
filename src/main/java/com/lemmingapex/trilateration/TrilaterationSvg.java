@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import org.hipparchus.distribution.continuous.FDistribution;
-
 /**
  * Draws a two-dimensional {@link TrilaterationResult} as an SVG image: a circle of measured distance
  * around each anchor, the anchors, the estimated position with its confidence ellipse, the residual
@@ -225,7 +223,8 @@ public final class TrilaterationSvg {
         if (Double.isInfinite(degreesOfFreedom)) {
             return -2 * StrictMath.log(1 - confidence);
         }
-        return 2 * new FDistribution(2, degreesOfFreedom).inverseCumulativeProbability(confidence);
+        // F(2, d) has a closed-form quantile: 2 F(2, d) = d ((1 - p)^(-2 / d) - 1).
+        return degreesOfFreedom * StrictMath.expm1(-2 / degreesOfFreedom * StrictMath.log1p(-confidence));
     }
 
     /**

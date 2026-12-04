@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "description": "Distribution quantiles as the Java library computes them (Hipparchus, accurate to about 1e-9). The confidence half-widths use the normal quantile when standard deviations are given and Student's t otherwise, at p = 0.5 + confidence / 2. The SVG confidence ellipse's squared radius is the chi-square quantile with 2 degrees of freedom when the noise is known (degreesOfFreedom Infinity), otherwise 2 F(2, degreesOfFreedom).",
+  "description": "Distribution quantiles as the Java library computes them: normal and Student's t with Hipparchus, accurate to about 1e-9, and F with 2 numerator degrees of freedom from its closed form, exact up to rounding. The confidence half-widths use the normal quantile when standard deviations are given and Student's t otherwise, at p = 0.5 + confidence / 2. The SVG confidence ellipse's squared radius is the chi-square quantile with 2 degrees of freedom when the noise is known (degreesOfFreedom Infinity), otherwise 2 F(2, degreesOfFreedom).",
   "normal": [
     { "p": 0.6, "x": 0.253347103136 },
     { "p": 0.75, "x": 0.674489750196 },
@@ -172,26 +172,21 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 0.3,
       "p": 0.9,
-      "x": 696238.17513
+      "x": 696238.175042
     },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 0.3,
       "p": 0.95,
-      "x": 70733408.8616
+      "x": 70733404.6239
     },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 0.3,
       "p": 0.99,
-      "x": 3226285015310
+      "x": 3231652035050
     },
-    {
-      "numeratorDegreesOfFreedom": 2,
-      "denominatorDegreesOfFreedom": 0.5,
-      "p": 0.5,
-      "x": 3.74999999982
-    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 0.5, "p": 0.5, "x": 3.75 },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 0.5,
@@ -199,17 +194,12 @@
       "x": 23.5918579102
     },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 0.5, "p": 0.9, "x": 2499.75 },
-    {
-      "numeratorDegreesOfFreedom": 2,
-      "denominatorDegreesOfFreedom": 0.5,
-      "p": 0.95,
-      "x": 39999.7499997
-    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 0.5, "p": 0.95, "x": 39999.75 },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 0.5,
       "p": 0.99,
-      "x": 24999999.7632
+      "x": 24999999.75
     },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.5, "x": 1.5 },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 1, "p": 0.68, "x": 4.3828125 },
@@ -226,7 +216,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 1.5,
       "p": 0.68,
-      "x": 2.67658328735
+      "x": 2.67658328697
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -248,19 +238,14 @@
     },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.5, "x": 1 },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.68, "x": 2.125 },
-    {
-      "numeratorDegreesOfFreedom": 2,
-      "denominatorDegreesOfFreedom": 2,
-      "p": 0.9,
-      "x": 9.00000000017
-    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.9, "x": 9 },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.95, "x": 19 },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 2, "p": 0.99, "x": 99 },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 2.5,
       "p": 0.5,
-      "x": 0.926376408323
+      "x": 0.92637640824
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -272,7 +257,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 2.5,
       "p": 0.9,
-      "x": 6.63696680597
+      "x": 6.636966806
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -290,7 +275,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 3,
       "p": 0.5,
-      "x": 0.881101577571
+      "x": 0.881101577952
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -332,20 +317,15 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 4,
       "p": 0.9,
-      "x": 4.32455532036
+      "x": 4.32455532034
     },
-    {
-      "numeratorDegreesOfFreedom": 2,
-      "denominatorDegreesOfFreedom": 4,
-      "p": 0.95,
-      "x": 6.94427190985
-    },
+    { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 4, "p": 0.95, "x": 6.94427191 },
     { "numeratorDegreesOfFreedom": 2, "denominatorDegreesOfFreedom": 4, "p": 0.99, "x": 18 },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 5,
       "p": 0.5,
-      "x": 0.798769776849
+      "x": 0.798769776932
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -363,7 +343,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 5,
       "p": 0.95,
-      "x": 5.78613504359
+      "x": 5.78613504335
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -375,7 +355,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 7.3,
       "p": 0.5,
-      "x": 0.763334405541
+      "x": 0.763334405303
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -387,7 +367,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 7.3,
       "p": 0.9,
-      "x": 3.2090736663
+      "x": 3.20907366629
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -405,7 +385,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 10,
       "p": 0.5,
-      "x": 0.743491774986
+      "x": 0.743491774985
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -423,7 +403,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 10,
       "p": 0.95,
-      "x": 4.10282101478
+      "x": 4.10282101513
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -435,7 +415,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 30,
       "p": 0.5,
-      "x": 0.709411842291
+      "x": 0.709411842309
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -447,7 +427,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 30,
       "p": 0.9,
-      "x": 2.48871601758
+      "x": 2.4887160177
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -459,13 +439,13 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 30,
       "p": 0.99,
-      "x": 5.39034586322
+      "x": 5.39034586318
     },
     {
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 100,
       "p": 0.5,
-      "x": 0.6979739895
+      "x": 0.697973989501
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -483,7 +463,7 @@
       "numeratorDegreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 100,
       "p": 0.95,
-      "x": 3.08729589276
+      "x": 3.08729589275
     },
     {
       "numeratorDegreesOfFreedom": 2,
@@ -530,17 +510,17 @@
     { "degreesOfFreedom": 1, "confidence": 0.99, "squaredRadius": 9999 },
     { "degreesOfFreedom": 2, "confidence": 0.5, "squaredRadius": 2 },
     { "degreesOfFreedom": 2, "confidence": 0.68, "squaredRadius": 4.25 },
-    { "degreesOfFreedom": 2, "confidence": 0.9, "squaredRadius": 18.0000000003 },
+    { "degreesOfFreedom": 2, "confidence": 0.9, "squaredRadius": 18 },
     { "degreesOfFreedom": 2, "confidence": 0.95, "squaredRadius": 38 },
     { "degreesOfFreedom": 2, "confidence": 0.99, "squaredRadius": 198 },
-    { "degreesOfFreedom": 5, "confidence": 0.5, "squaredRadius": 1.5975395537 },
+    { "degreesOfFreedom": 5, "confidence": 0.5, "squaredRadius": 1.59753955386 },
     { "degreesOfFreedom": 5, "confidence": 0.68, "squaredRadius": 2.886966806 },
     { "degreesOfFreedom": 5, "confidence": 0.9, "squaredRadius": 7.55943215755 },
-    { "degreesOfFreedom": 5, "confidence": 0.95, "squaredRadius": 11.5722700872 },
+    { "degreesOfFreedom": 5, "confidence": 0.95, "squaredRadius": 11.5722700867 },
     { "degreesOfFreedom": 5, "confidence": 0.99, "squaredRadius": 26.547867224 },
-    { "degreesOfFreedom": 30, "confidence": 0.5, "squaredRadius": 1.41882368458 },
+    { "degreesOfFreedom": 30, "confidence": 0.5, "squaredRadius": 1.41882368462 },
     { "degreesOfFreedom": 30, "confidence": 0.68, "squaredRadius": 2.3676564732 },
-    { "degreesOfFreedom": 30, "confidence": 0.9, "squaredRadius": 4.97743203515 },
+    { "degreesOfFreedom": 30, "confidence": 0.9, "squaredRadius": 4.97743203539 },
     { "degreesOfFreedom": 30, "confidence": 0.95, "squaredRadius": 6.63165900203 },
     { "degreesOfFreedom": 30, "confidence": 0.99, "squaredRadius": 10.7806917264 },
     { "degreesOfFreedom": "Infinity", "confidence": 0.5, "squaredRadius": 1.38629436112 },

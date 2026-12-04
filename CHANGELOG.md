@@ -19,6 +19,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `TrilaterationSvg` drew the confidence ellipse up to 0.1% too small when the noise was estimated
+  from less than one degree of freedom, which only robust losses produce. Its F quantile is now
+  computed from the exact closed form instead of numerically.
 - `isAmbiguous()` returned `false` when a whole circle of positions fits the measurements: collinear
   anchors or at most two anchors in 3D, or a single anchor in 2D. These results are now ambiguous,
   with a mirror-image alternative.

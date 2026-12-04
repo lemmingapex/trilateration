@@ -90,7 +90,7 @@ visible distance from its bottom. Compare with tolerances, not exact values:
 | `covariance`, `standardDeviation`, `confidenceHalfWidths` | `1e-3`, relative to the largest entry |
 | `robust-loss.json`, and the `ecef`, `frames` and `origin` values in `geodetic.json` | `1e-9`, relative to the value or to 1, whichever is larger |
 | `point` and `geodetic` of the `solves` in `geodetic.json` | as for solver points: `1e-4 × L` in metres, which is about `1e-9 × L` in degrees |
-| `quantiles.json` | `1e-8`, relative: the Java quantiles are themselves accurate to about `1e-9` |
+| `quantiles.json` | `1e-8`, relative: the Java normal and Student-t quantiles are themselves accurate to about `1e-9`, and the F quantiles exact up to rounding |
 | `ambiguous`, `degenerateGeometry`, errors, and which values are `null` | exact |
 
 A port that follows the Java library's Levenberg-Marquardt closely can meet much tighter
