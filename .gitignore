@@ -25,3 +25,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# JavaScript port
+node_modules/
+js/dist/

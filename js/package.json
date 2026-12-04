@@ -1,0 +1,48 @@
+{
+  "name": "trilateration",
+  "version": "0.1.0",
+  "description": "Trilateration in any number of dimensions: the position from distances to known anchors, with uncertainty, ambiguity and outlier handling.",
+  "keywords": [
+    "trilateration",
+    "multilateration",
+    "localization",
+    "positioning",
+    "indoor positioning",
+    "least squares",
+    "levenberg-marquardt",
+    "geodetic"
+  ],
+  "homepage": "https://github.com/lemmingapex/trilateration/tree/master/js#readme",
+  "bugs": "https://github.com/lemmingapex/trilateration/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lemmingapex/trilateration.git",
+    "directory": "js"
+  },
+  "license": "MIT AND Apache-2.0",
+  "author": "Scott Wiedemann (https://github.com/lemmingapex)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:package": "npm run build && node --test test/package.smoke.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}

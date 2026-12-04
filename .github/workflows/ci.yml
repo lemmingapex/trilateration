@@ -66,3 +66,35 @@ jobs:
           name: reports
           path: build/reports/
 
+
+  javascript:
+    name: JavaScript (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The active LTS releases. The tests run TypeScript directly, which needs Node 22.18 or newer.
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      # Builds dist/ and imports it by package name, as users will.
+      - run: npm run test:package
+
+      - name: Check the package contents
+        if: matrix.node == 24
+        run: npm pack --dry-run

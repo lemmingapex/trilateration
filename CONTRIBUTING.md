@@ -63,6 +63,25 @@ CI fails when the committed fixtures differ from freshly generated ones. The dif
 results the change affects, so mention it in the pull request: ports need the same change.
 [fixtures/README.md](fixtures/README.md) describes the files.
 
+## JavaScript port
+
+[js](js) holds the TypeScript port, published to npm as `trilateration`. It has no runtime
+dependencies: the optimizer and the singular value decomposition are line-by-line translations of
+Hipparchus's, so that results, iteration counts and SVG output match the Java library. You need
+Node 22.18 or newer, which runs the TypeScript tests directly.
+
+```sh
+cd js
+npm ci
+npm run typecheck
+npm test               # checks every case in fixtures/ against the Java library's results
+npm run test:package   # builds dist/ and imports it by package name
+```
+
+A change to the Java library that changes the fixtures needs the same change in the port, or CI
+fails. Keep the two APIs close, in each language's style: options objects for builders,
+properties for getters, `null` for `Optional`. Record changes in [js/CHANGELOG.md](js/CHANGELOG.md).
+
 ## Releasing
 
 Releases are published to Maven Central by the [Release workflow](.github/workflows/release.yml)
