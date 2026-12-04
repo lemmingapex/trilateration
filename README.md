@@ -21,6 +21,8 @@ outliers, and reports how uncertain the answer is.
 Positions are solved with the [Levenberg-Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm)
 from [Hipparchus](https://hipparchus.org/). Requires Java 17 or newer.
 
+A TypeScript port with the same results, for Node and browsers, is in [js](js).
+
 ## Installation
 
 Gradle (Kotlin DSL):

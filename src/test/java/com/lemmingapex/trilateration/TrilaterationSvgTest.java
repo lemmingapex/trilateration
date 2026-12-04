@@ -202,6 +202,10 @@ class TrilaterationSvgTest {
         assertEquals(5.991465, TrilaterationSvg.ellipseQuantile(0.95, Double.POSITIVE_INFINITY), 1e-6);
         // 2 F(2, 2) at 95% is 2 * 19.
         assertEquals(38.0, TrilaterationSvg.ellipseQuantile(0.95, 2), 1e-6);
+        // Robust losses give fractional degrees of freedom; far in the tail 2 F(2, 0.3) at 99% is
+        // 0.3 (0.01^(-2 / 0.3) - 1) = 0.3 (10^(40 / 3) - 1).
+        double expected = 0.3 * (Math.pow(10, 40.0 / 3) - 1);
+        assertEquals(expected, TrilaterationSvg.ellipseQuantile(0.99, 0.3), 1e-12 * expected);
     }
 
     @Test

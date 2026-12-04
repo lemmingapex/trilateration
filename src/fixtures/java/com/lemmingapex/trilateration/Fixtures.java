@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.stream.Stream;
 
-import org.hipparchus.distribution.continuous.FDistribution;
 import org.hipparchus.distribution.continuous.NormalDistribution;
 import org.hipparchus.distribution.continuous.TDistribution;
 
@@ -701,13 +700,13 @@ public final class Fixtures {
         List<Object> f = new ArrayList<>();
         List<Object> ellipse = new ArrayList<>();
         for (double df : degreesOfFreedom) {
-            FDistribution distribution = new FDistribution(2, df);
             for (double p : confidences) {
                 Map<String, Object> entry = object();
                 entry.put("numeratorDegreesOfFreedom", 2);
                 entry.put("denominatorDegreesOfFreedom", new Json.Exact(df));
                 entry.put("p", new Json.Exact(p));
-                entry.put("x", distribution.inverseCumulativeProbability(p));
+                // The library needs F only with 2 numerator degrees of freedom, for the SVG ellipse.
+                entry.put("x", TrilaterationSvg.ellipseQuantile(p, df) / 2);
                 f.add(entry);
             }
         }
@@ -722,8 +721,9 @@ public final class Fixtures {
             }
         }
 
-        Map<String, Object> document = header("Distribution quantiles as the Java library computes them (Hipparchus, "
-                + "accurate to about 1e-9). The confidence half-widths use the normal quantile when standard deviations are "
+        Map<String, Object> document = header("Distribution quantiles as the Java library computes them: normal and "
+                + "Student's t with Hipparchus, accurate to about 1e-9, and F with 2 numerator degrees of freedom from its "
+                + "closed form, exact up to rounding. The confidence half-widths use the normal quantile when standard deviations are "
                 + "given and Student's t otherwise, at p = 0.5 + confidence / 2. The SVG confidence ellipse's squared radius "
                 + "is the chi-square quantile with 2 degrees of freedom when the noise is known (degreesOfFreedom Infinity), "
                 + "otherwise 2 F(2, degreesOfFreedom).");
