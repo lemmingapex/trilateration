@@ -125,10 +125,13 @@ when a `js-v` tag is pushed.
    release: npm holds it, not yet public. A prerelease version such as `0.2.0-beta.1` is staged
    under the `next` dist-tag, so `npm install trilateration` keeps getting the latest stable
    release.
-5. Approve it with 2FA, on [npmjs.com](https://www.npmjs.com/package/trilateration) under the
-   package's Staged Packages tab, or from a terminal logged in to npm:
-   `npm stage list trilateration`, then `npm stage approve <stage-id>`. To drop it instead,
-   reject it. The release is public once approved.
+   If the `npm` environment has required reviewers, the run waits until one of them approves the
+   deployment on the run's page in the Actions tab.
+5. Check the staged version (see below), then approve it with 2FA, on
+   [npmjs.com](https://www.npmjs.com/package/trilateration) under the package's Staged Packages
+   tab, or from a terminal logged in to npm: `npm stage list trilateration`, then
+   `npm stage approve <stage-id>`. To drop it instead, reject it. The release is public once
+   approved.
 
 The workflow authenticates with npm
 [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to store,
@@ -142,9 +145,28 @@ workflow cannot release anything without a maintainer's approval. It needs a one
 - On GitHub, in the repository's Settings > Environments, create the environment `npm` and, under
   Deployment branches and tags, allow only tags matching `js-v*`.
 
-To check what will be published:
+To see what a release will contain before tagging it, list the files that would be published, or
+write the package to a `.tgz` file to look inside:
 
 ```sh
 cd js
 npm pack --dry-run
+npm pack
+```
+
+To check a staged version before approving it, download it with the Inspect button on its card
+under Staged Packages, or with the command shown there, and list or unpack it:
+
+```sh
+npm stage download <stage-id>
+tar -tzvf trilateration-*.tgz
+```
+
+npm packs reproducibly, so you can also confirm that the staged version was built from the tagged
+commit: pack that commit yourself and compare the shasum with the one on the staged version's card.
+
+```sh
+git worktree add --detach /tmp/release js-v0.1.0
+cd /tmp/release/js && npm ci && npm pack --json | grep shasum
+cd - && git worktree remove --force /tmp/release
 ```
