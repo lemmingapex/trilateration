@@ -6,6 +6,8 @@ All notable changes to the `trilateration` npm package are documented here. The 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 
 - First release: a TypeScript port of the Java library, with the same results. It includes

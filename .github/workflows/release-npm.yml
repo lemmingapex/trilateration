@@ -1,0 +1,72 @@
+name: Release (npm)
+
+# Publishes the TypeScript port in js/ to npm when a tag such as js-v0.1.0 is pushed. The Java
+# release (release.yml) runs on tags starting with "v", so the two are released independently.
+#
+# Authenticates with npm trusted publishing (OIDC), so there is no npm token to store. One-time
+# setup on npmjs.com, under the trilateration package's Settings > Trusted Publisher: GitHub
+# Actions, user lemmingapex, repository trilateration, workflow release-npm.yml, environment npm,
+# and no allowed actions beyond the default npm stage publish.
+#
+# The workflow stages the release rather than publishing it: the version is uploaded but not
+# public until a maintainer approves it with 2FA, on npmjs.com under the package's Staged Packages
+# tab or with `npm stage approve <stage-id>`. A stolen workflow run can therefore not release
+# anything by itself.
+#
+# The job runs in the GitHub environment "npm", whose deployment rules (Settings > Environments)
+# allow only js-v* tags, so nothing else can publish even if this workflow is changed on a branch.
+on:
+  push:
+    tags: ['js-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm   # must match the environment in npm's trusted publisher settings
+    permissions:
+      contents: read
+      id-token: write   # for npm trusted publishing
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Staged publishing needs npm 11.15.0 or newer.
+      - name: Check npm version
+        run: |
+          if ! node -e 'const [a, b] = process.argv[1].split(".").map(Number); process.exit(a > 11 || (a === 11 && b >= 15) ? 0 : 1)' "$(npm --version)"; then
+            npm install -g npm@11
+          fi
+          npm --version
+
+      - name: Check tag matches package version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          test "js-v${version}" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match version ${version}"; exit 1; }
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:package
+
+      # test:package has just built dist/, so the staged tarball has it whether or not staging runs
+      # prepack. A prerelease such as 0.2.0-beta.1 goes to the "next" dist-tag, so "latest" stays
+      # stable. The tag is fixed when staged.
+      - name: Stage for approval
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          case "${version}" in
+            *-*) npm stage publish --tag next ;;
+            *) npm stage publish ;;
+          esac
+          echo "::notice::Staged trilateration@${version}. Approve it at https://www.npmjs.com/package/trilateration (Staged Packages) or with npm stage approve."

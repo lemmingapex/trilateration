@@ -84,6 +84,10 @@ properties for getters, `null` for `Optional`. Record changes in [js/CHANGELOG.m
 
 ## Releasing
 
+The Java library and the JavaScript port are versioned and released independently.
+
+### Java
+
 Releases are published to Maven Central by the [Release workflow](.github/workflows/release.yml)
 when a version tag is pushed.
 
@@ -105,4 +109,42 @@ To check what will be published, without credentials:
 
 ```sh
 ./gradlew publishToMavenLocal
+```
+
+### npm
+
+The JavaScript port is published to npm by the [Release (npm) workflow](.github/workflows/release-npm.yml)
+when a `js-v` tag is pushed.
+
+1. Set `version` in [js/package.json](js/package.json) and run `npm install` in `js` to update the
+   lock file.
+2. Move the "Unreleased" entries in [js/CHANGELOG.md](js/CHANGELOG.md) under the new version and date.
+3. Merge that through a pull request, then tag the merge on master and push the tag:
+   `git tag js-v0.1.0 && git push origin js-v0.1.0`.
+4. The workflow checks that the tag matches the package version, runs the tests, and stages the
+   release: npm holds it, not yet public. A prerelease version such as `0.2.0-beta.1` is staged
+   under the `next` dist-tag, so `npm install trilateration` keeps getting the latest stable
+   release.
+5. Approve it with 2FA, on [npmjs.com](https://www.npmjs.com/package/trilateration) under the
+   package's Staged Packages tab, or from a terminal logged in to npm:
+   `npm stage list trilateration`, then `npm stage approve <stage-id>`. To drop it instead,
+   reject it. The release is public once approved.
+
+The workflow authenticates with npm
+[trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token to store,
+and npm attaches a provenance statement to each release. Because CI can only stage, a compromised
+workflow cannot release anything without a maintainer's approval. It needs a one-time setup:
+
+- On npmjs.com, in the package's Settings, under Trusted Publisher, choose GitHub Actions and enter
+  the user `lemmingapex`, the repository `trilateration`, the workflow `release-npm.yml` and the
+  environment `npm`. Leave `npm publish` and `npm dist-tag` unchecked: the workflow only stages,
+  which is always allowed.
+- On GitHub, in the repository's Settings > Environments, create the environment `npm` and, under
+  Deployment branches and tags, allow only tags matching `js-v*`.
+
+To check what will be published:
+
+```sh
+cd js
+npm pack --dry-run
 ```
