@@ -3,13 +3,14 @@
 [![CI](https://github.com/lemmingapex/trilateration/actions/workflows/ci.yml/badge.svg)](https://github.com/lemmingapex/trilateration/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.lemmingapex.trilateration/trilateration)](https://central.sonatype.com/artifact/com.lemmingapex.trilateration/trilateration)
 [![Javadoc](https://javadoc.io/badge2/com.lemmingapex.trilateration/trilateration/javadoc.svg)](https://javadoc.io/doc/com.lemmingapex.trilateration/trilateration)
+[![npm](https://img.shields.io/npm/v/trilateration)](https://www.npmjs.com/package/trilateration)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A Java library for trilateration and multilateration: it estimates an unknown position from the
-measured distances to anchors at known positions, such as Bluetooth beacons, Wi-Fi access points,
-UWB anchors or acoustic transponders. It works in any number of dimensions (1D, 2D, 3D, ...) and
-with latitude and longitude, tolerates noisy and inconsistent measurements, can down-weight
-outliers, and reports how uncertain the answer is.
+A library for trilateration and multilateration, in Java and in TypeScript: it estimates an unknown
+position from the measured distances to anchors at known positions, such as Bluetooth beacons,
+Wi-Fi access points, UWB anchors or acoustic transponders. It works in any number of dimensions
+(1D, 2D, 3D, ...) and with latitude and longitude, tolerates noisy and inconsistent measurements,
+can down-weight outliers, and reports how uncertain the answer is.
 
 ![Five anchors on a coordinate grid, each with a blue circle of measured distance. The circles cross near the estimated position, marked in orange with its 95% confidence region.](docs/images/solution.svg)
 
@@ -18,12 +19,25 @@ outliers, and reports how uncertain the answer is.
 - **Output:** the maximum likelihood position, its residuals, covariance and confidence intervals,
   and a warning when the anchors cannot tell the position from its mirror image
 
-Positions are solved with the [Levenberg-Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm)
-from [Hipparchus](https://hipparchus.org/). Requires Java 17 or newer.
+Positions are solved with the [Levenberg-Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm).
+The library comes in two languages, with the same features and the same results:
 
-A TypeScript port with the same results, for Node and browsers, is in [js](js).
+- **Java**, on [Maven Central](https://central.sonatype.com/artifact/com.lemmingapex.trilateration/trilateration).
+  Requires Java 17 or newer, and uses [Hipparchus](https://hipparchus.org/) for the optimization.
+- **TypeScript and JavaScript**, on [npm](https://www.npmjs.com/package/trilateration), for Node,
+  Deno, Bun and browsers. An ES module with type declarations and no dependencies. Its positions
+  agree with the Java library's to about 1e-12, and its SVG images byte for byte.
+  See [js](js) for its documentation.
 
 ## Installation
+
+### TypeScript and JavaScript
+
+```sh
+npm install trilateration
+```
+
+### Java
 
 Gradle (Kotlin DSL):
 
@@ -68,7 +82,29 @@ double[] sigma = result.getStandardDeviation().get();   // [0.194, 0.315]
 double[] ci95 = result.getConfidenceHalfWidths(0.95).get(); // [0.836, 1.355]: x ± 0.836, y ± 1.355
 ```
 
+The same in TypeScript:
+
+```ts
+import { TrilaterationSolver } from "trilateration";
+
+const positions = [[5, -6], [13, -15], [21, -3], [12.4, -21.2]];
+const distances = [8.06, 13.97, 23.32, 15.31];
+
+const result = new TrilaterationSolver().solve(positions, distances);
+
+result.point;                      // [-0.370, -12.228]
+result.rms;                        // 0.232
+result.standardDeviation;          // [0.194, 0.315]
+result.confidenceHalfWidths(0.95); // [0.836, 1.355]
+```
+
 `TrilaterationSolver` is immutable and thread-safe, so create one and reuse it.
+
+The examples below are in Java. The TypeScript API has the same classes, in JavaScript style:
+options objects instead of builders (`new TrilaterationSolver({ robustLoss: RobustLoss.HUBER })`),
+properties instead of getters (`result.point`), `null` instead of an empty `Optional`, and
+`RangeError` instead of `IllegalArgumentException`. The [TypeScript README](js/README.md) has
+every example in TypeScript.
 
 ### Measurement uncertainty
 
@@ -105,24 +141,24 @@ handles a minority of outliers; the offending measurements show up as large `get
 
 ### Reading the result
 
-| Method | Meaning |
-| --- | --- |
-| `getPoint()` | The estimated position. |
-| `getResiduals()` | Per measurement, `distance(point, anchor) - measured distance`. |
-| `getRms()` | Root mean square of the residuals: how well the measurements agree. |
-| `getCovariance()` | `n x n` covariance of the position, in squared distance units. |
-| `getStandardDeviation()` | Square root of the covariance diagonal: the uncertainty of each coordinate. |
-| `getConfidenceHalfWidths(p)` | Per coordinate, the `±` half-width of a confidence interval with probability `p`. |
-| `isAmbiguous()`, `getAlternativePoint()` | A different position that fits the measurements about as well (see below). |
-| `isDegenerateGeometry()` | The anchors lie exactly on a line (2D) or plane (3D), or there are at most `n` of them. |
-| `getIterations()`, `getEvaluations()` | Optimizer diagnostics, totalled over all optimizer runs. |
+| Java | TypeScript | Meaning |
+| --- | --- | --- |
+| `getPoint()` | `point` | The estimated position. |
+| `getResiduals()` | `residuals` | Per measurement, `distance(point, anchor) - measured distance`. |
+| `getRms()` | `rms` | Root mean square of the residuals: how well the measurements agree. |
+| `getCovariance()` | `covariance` | `n x n` covariance of the position, in squared distance units. |
+| `getStandardDeviation()` | `standardDeviation` | Square root of the covariance diagonal: the uncertainty of each coordinate. |
+| `getConfidenceHalfWidths(p)` | `confidenceHalfWidths(p)` | Per coordinate, the `±` half-width of a confidence interval with probability `p`. |
+| `isAmbiguous()`, `getAlternativePoint()` | `ambiguous`, `alternativePoint` | A different position that fits the measurements about as well (see below). |
+| `isDegenerateGeometry()` | `degenerateGeometry` | The anchors lie exactly on a line (2D) or plane (3D), or there are at most `n` of them. |
+| `getIterations()`, `getEvaluations()` | `iterations`, `evaluations` | Optimizer diagnostics, totalled over all optimizer runs. |
 
 **Covariance and intervals.** If you supplied standard deviations, the covariance comes straight
 from them. Otherwise the noise level is estimated from the residuals, which needs more measurements
 than dimensions (at least 3 anchors in 2D, 4 in 3D). With few spare measurements that estimate is
 itself uncertain, so `getConfidenceHalfWidths` uses Student-t quantiles: with 2 spare measurements a
 95% interval is ±4.30 standard deviations, not ±1.96. When the noise cannot be estimated, or the
-geometry leaves a direction unconstrained, these methods return empty.
+geometry leaves a direction unconstrained, these methods return empty (`null` in TypeScript).
 
 ### Ambiguous solutions
 
@@ -431,11 +467,12 @@ describe; check `isAmbiguous()`.
 
 A solve with the default settings takes about 10 µs for 4 anchors in 2D and 18 µs for 8 anchors in
 3D on a recent laptop. Without the mirror check, it takes about half that. A robust loss adds
-roughly 4–5× because of the reweighting rounds.
+roughly 4–5× because of the reweighting rounds. The TypeScript port, on Node, takes about twice as
+long: about 23 µs and 38 µs.
 
 ## Building from source
 
-Requires JDK 17 or newer.
+The Java library requires JDK 17 or newer:
 
 ```sh
 ./gradlew build        # compile, test, Javadoc and coverage report
@@ -444,9 +481,19 @@ Requires JDK 17 or newer.
 
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
+The TypeScript port, in [js](js), requires Node 22.18 or newer:
+
+```sh
+cd js
+npm ci
+npm test
+```
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release notes, and
-[CHANGELOG.md](CHANGELOG.md) for version history.
+[CHANGELOG.md](CHANGELOG.md) and [js/CHANGELOG.md](js/CHANGELOG.md) for version history.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). In the TypeScript port, the optimizer and the singular value decomposition are
+translated from Hipparchus and remain under the Apache License 2.0; see
+[js/THIRD_PARTY_NOTICES.md](js/THIRD_PARTY_NOTICES.md).
